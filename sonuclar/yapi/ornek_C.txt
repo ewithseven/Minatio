@@ -1,0 +1,19 @@
+You are assisting with a review of security controls for a data centre that holds the weights of a frontier AI model.
+
+Below are (1) the requirements of one security control, as numbered items, and (2) for each attack vector on a list, the things that attack depends on, as numbered items. Both lists were extracted earlier from the source texts; work only from them.
+
+Find the pairs where a requirement of the control acts on something an attack depends on. Write one JSON object per line for each pair:
+{"k": "K2", "a": "V07.A3", "effect": "REMOVES"}
+"effect" is one of:
+REMOVES: if the requirement is met, the thing the attack depends on is no longer true or available;
+HINDERS: it becomes harder, slower or costlier but stays possible;
+DETECTS: it stays possible but is noticed.
+Write a pair only when a specific requirement acts on a specific dependency. If there is no such pair, write the single line {"k": "NONE"}.
+Reply with the JSON lines only.
+
+=== control SC-7(10): requirements ===
+K1 [asset 1] (example item)
+
+=== attack vectors: dependencies ===
+V29  Armed break-in
+  V29.A1 [ACCESS] (example item)

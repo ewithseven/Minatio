@@ -1,0 +1,16 @@
+Below is the description of one attack vector against AI model weights, with line numbers. List what the attack depends on: each thing that must be true, available or done for the attacker to succeed. Do not name defences; record only what the text says.
+
+Write one JSON object per line, with these keys:
+"id": A1, A2, ... in order of appearance;
+"line": the line number where it appears;
+"quote": a short exact copy of words on that line (character for character);
+"needs": what the attack depends on, in at most 15 words;
+"kind": "ACCESS" (a way in or a position the attacker must have), "WEAKNESS" (a flaw or lapse that must exist on the defender's side), "RESOURCE" (skill, tools, money or people the attacker must bring) or "ACTION" (something the attacker does).
+
+Reply with the JSON lines only.
+
+=== attack vector: Armed break-in ===
+   1| Armed Break-In
+   2| This vector is a variation on direct physical access, but with much more capable agents who are both better trained in gaining access and have a broader toolset at their disposal—including drugging security personnel and using violence if necessary. It may (aim to) be a covert operation or not. This approach is significantly more costly than the simple direct physical access option.
+   3| It is also a significantly higher risk: The malicious organization directing the operation will not want the agents on the ground to be arrested, so things can escalate much more quickly. In addition, if the attack is detected, it is easier to trace it to its source: The people on the ground who carry out the attack require significant training and resources, so they are often more clearly connected to the adversary. Example:
+   4| • Attackers broke into a data facility in Chicago, incapacitated the guard, and stole thousands of dollars in server equipment. This was the fourth time the facility was broken into in two years.176

@@ -1,0 +1,146 @@
+[
+ {
+  "id": "d01",
+  "cid": "sa-17#kapi",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\d\\d01.txt",
+  "prompt_sha": "11b5d0527acaad8e943f89a7ec03d5fdcd4444122143c618a38f398ce4e8ee34"
+ },
+ {
+  "id": "d02",
+  "cid": "si-7.15#kapi",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\d\\d02.txt",
+  "prompt_sha": "97d5d8369b777d5e3524685c77d386ff1bb2739ce949695e825312fe1371ae57"
+ },
+ {
+  "id": "d03",
+  "cid": "sr-11#delik",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\d\\d03.txt",
+  "prompt_sha": "0d7598292a8f0a13301e50a9b9c13ae797f1ced9ea0ba32503848a7e871a5eb0"
+ },
+ {
+  "id": "d04",
+  "cid": "sc-28.3",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\d\\d04.txt",
+  "prompt_sha": "b3d7787a8bdf3ac45b4aa8be3edda8b1b552423dc38a530f9a7d1a8c9cf75b26"
+ },
+ {
+  "id": "d05",
+  "cid": "sr-6#delik",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\d\\d05.txt",
+  "prompt_sha": "e5031aa4d95b06cd9f603cf66eb02552d85d5f775e53225bb73e38fc1f629cc0"
+ },
+ {
+  "id": "d06",
+  "cid": "pe-19.1#delik",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\d\\d06.txt",
+  "prompt_sha": "84367cb851370792fb77d9a42a3262c84ea63e98658c3fcf4f8ba1515ca93db5"
+ },
+ {
+  "id": "d07",
+  "cid": "pe-19.1",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\d\\d07.txt",
+  "prompt_sha": "4e2758d7be84c81915697e57304fa3a18859d8d5c42bec4ba26c2f0206241f36"
+ },
+ {
+  "id": "d08",
+  "cid": "pe-2.3#kapi",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\d\\d08.txt",
+  "prompt_sha": "ab5572908b23ccac97578543c4d239f297a1c74512ed3126bed1920544a9dd68"
+ },
+ {
+  "id": "d09",
+  "cid": "sc-7.21",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\d\\d09.txt",
+  "prompt_sha": "f34a968370443e0a80f45726cd8f1929892c01a16fd4d86e9aad44ecf2d5e251"
+ },
+ {
+  "id": "d10",
+  "cid": "sr-6",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\d\\d10.txt",
+  "prompt_sha": "89c03a69044d55c0b25b938975e0ffeee2af509a4688511df616a4ea0aee10ff"
+ },
+ {
+  "id": "d11",
+  "cid": "pe-2.3",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\d\\d11.txt",
+  "prompt_sha": "44cdd8c4c527af6e2b62abc17683424f87c4d9f649c5e306dfb8ad8924aa9b5a"
+ },
+ {
+  "id": "d12",
+  "cid": "sa-17",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\d\\d12.txt",
+  "prompt_sha": "f8e3bdda4ebedf04f41a062b4f38cc7f05bcf28062e6c58fa7433a0ab0cb413a"
+ },
+ {
+  "id": "d13",
+  "cid": "sa-17#delik",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\d\\d13.txt",
+  "prompt_sha": "bf64b38632044acaff824e44a6d0d6f9fbf7e3fd277fb679ecd9be280605fc3c"
+ },
+ {
+  "id": "d14",
+  "cid": "pe-19.1#kapi",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\d\\d14.txt",
+  "prompt_sha": "ddf94f2d6f339e7c2741e261a218e53edddf5d67ec129dc80f4980fde88eec45"
+ },
+ {
+  "id": "d15",
+  "cid": "pe-2.3#delik",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\d\\d15.txt",
+  "prompt_sha": "02c5ec2d48099c7313c57e27fafca906dbbc3f2304dcd4502022ed9e3ba581c4"
+ },
+ {
+  "id": "d16",
+  "cid": "sc-28.3#kapi",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\d\\d16.txt",
+  "prompt_sha": "2e78bdaa410df784605d9d63f505ad87ca093076a25f6aefe78e7acc9bb8ef7d"
+ },
+ {
+  "id": "d17",
+  "cid": "si-7.15",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\d\\d17.txt",
+  "prompt_sha": "8fa7669f72835396df0fe3ca9d123501ae4c186783c666578c0eabedf5f57237"
+ },
+ {
+  "id": "d18",
+  "cid": "sr-11",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\d\\d18.txt",
+  "prompt_sha": "e0ba2abccbbb1933443472d744b555cd648abc87a18b93145783023b2363ef36"
+ },
+ {
+  "id": "d19",
+  "cid": "si-7.15#delik",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\d\\d19.txt",
+  "prompt_sha": "93b0c911f49afb67a55cbcca9fc25fb32700e2972f32a80204203a6d69eca5e6"
+ },
+ {
+  "id": "d20",
+  "cid": "sc-7.21#delik",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\d\\d20.txt",
+  "prompt_sha": "3bd28a3655d9c7ca934ffc6f162ff66cd9bbe6a64c58552fa5ea4a728c789e17"
+ },
+ {
+  "id": "d21",
+  "cid": "sr-11#kapi",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\d\\d21.txt",
+  "prompt_sha": "93f33a0c9834dd60f6a4f098daf67b1298138cc143671991990caec7b65485cb"
+ },
+ {
+  "id": "d22",
+  "cid": "sr-6#kapi",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\d\\d22.txt",
+  "prompt_sha": "c23f28db761e420852026ad1bd2f71584385befe4380d467840dfa7d6b9a0dd8"
+ },
+ {
+  "id": "d23",
+  "cid": "sc-7.21#kapi",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\d\\d23.txt",
+  "prompt_sha": "19376771f8c956c9975b36e2c9ad71ff709a7d2334507f25c15ea2ee5ac2866c"
+ },
+ {
+  "id": "d24",
+  "cid": "sc-28.3#delik",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\d\\d24.txt",
+  "prompt_sha": "ddac1696a323da39bc9d97e53e49f35267b3db5228311769885f4531be2f6356"
+ }
+]

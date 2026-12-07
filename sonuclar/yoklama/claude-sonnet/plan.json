@@ -1,0 +1,62 @@
+[
+ {
+  "id": "c01",
+  "cid": "si-3.10",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\c\\c01.txt",
+  "prompt_sha": "be6520fc0ec28847daf4171e2f441a47e4a8a5337edb84e8ada8b6b846d0ffa4"
+ },
+ {
+  "id": "c02",
+  "cid": "pe-13",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\c\\c02.txt",
+  "prompt_sha": "70b21276e4058fef61393a4569645adaa806873648153507edbf1296e651b96e"
+ },
+ {
+  "id": "c03",
+  "cid": "si-4",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\c\\c03.txt",
+  "prompt_sha": "2baf87ac174b396fdf73217a7937ea75a581af985c1b5cbb49133f1af877d531"
+ },
+ {
+  "id": "c04",
+  "cid": "pt-5",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\c\\c04.txt",
+  "prompt_sha": "bbf4027b5cf47030f48f3cbb99e478df133ca42101b940cbe9f8a766d3077b30"
+ },
+ {
+  "id": "c05",
+  "cid": "sc-32",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\c\\c05.txt",
+  "prompt_sha": "0bc71b01786f766eb4a8e5bbfa700f8e646d3e71760cdf4a5da765bd36da5798"
+ },
+ {
+  "id": "c06",
+  "cid": "ir-4",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\c\\c06.txt",
+  "prompt_sha": "a08efe8570f1ca6fe81afe410f645639ae690f1b4c01b1c0f0d0aebf37bd7839"
+ },
+ {
+  "id": "c07",
+  "cid": "sr-9",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\c\\c07.txt",
+  "prompt_sha": "9cdba2eae34b45a21bfbb28b1d61e28fb0b05a2ebdc8eb4dbaf541e238874cee"
+ },
+ {
+  "id": "c08",
+  "cid": "sa-11",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\c\\c08.txt",
+  "prompt_sha": "e6b2f13f52f2a5860a508bbfa6c69c12b71e5f66f1f1a6826403543b57b3e2ca"
+ },
+ {
+  "id": "c09",
+  "cid": "ra-3",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\c\\c09.txt",
+  "prompt_sha": "390ce2e17cba865811606c1429dc2267a2a1361e8571f9559a7887ded36baba8"
+ },
+ {
+  "id": "c10",
+  "cid": "cm-7",
+  "path": "C:\\Users\\user\\AppData\\Local\\Temp\\claude\\s\\526198713245\\scratchpad\\c\\c10.txt",
+  "prompt_sha": "6b965313c0a62160b6954013bf247289e8d3bc4ad23f68515616e8305c7a59b1"
+ }
+]

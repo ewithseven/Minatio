@@ -1,0 +1,6008 @@
+[
+{
+"id": "V01",
+"category": "Running Unauthorized Code",
+"name": "Exploiting vulnerabilities for which a patch exists (attacking non-updated software)",
+"first_line": 2158,
+"last_line": 2201,
+"lines": [
+[
+2158,
+"Exploiting Vulnerabilities for Which a Patch Exists (Attacking Non-Updated"
+],
+[
+2159,
+"Software)"
+],
+[
+2160,
+""
+],
+[
+2161,
+"These are known vulnerabilities that have been reported and have working patches (updates which fix the"
+],
+[
+2162,
+"vulnerability), but some systems remain unpatched because of lax update policies or because of the use of"
+],
+[
+2163,
+"products for which patches are no longer being provided by the vendor. Examples:"
+],
+[
+2164,
+""
+],
+[
+2165,
+"4 Cloudflare, “What Was the WannaCry Ransomware Attack?” webpage, undated-b; Armis Security, “Two Years In and"
+],
+[
+2166,
+"WannaCry Is Still Unmanageable,” May 29, 2019."
+],
+[
+2167,
+"5 Andy Greenberg, “The Untold Story of NotPetya, the Most Devastating Cyberattack in History,” Wired, August 22, 2018b."
+],
+[
+2168,
+"6 NIST, 2023c; MITRE, “CVSS Scores Between 2013-07-30 and 2023-07-30,” CVEdetails.com, undated-c. These results were"
+],
+[
+2169,
+"produced by searching the common vulnerability and exposure (CVE) details database for CVSS scores between July 30, 2013,"
+],
+[
+2170,
+"and July 30, 2023."
+],
+[
+2171,
+"7 AttackerKB, homepage, undated-c."
+],
+[
+2172,
+"8 AttackerKB, CVE year 2022 search results, webpage, undated-b; AttackerKB, CVE year 2022 search results sorted by value,"
+],
+[
+2173,
+"webpage, undated-a. The result of 186 vulnerabilities was produced by searching the AttackerKB database using the search tag"
+],
+[
+2174,
+"“exploited in the wild” and limiting the year to 2022. The result of 47 high- or very high-value items was produced by limiting"
+],
+[
+2175,
+"the list of 186 to an attacker value of 4."
+],
+[
+2176,
+"9 OpenSSL, “Vulnerabilities,” webpage, undated."
+],
+[
+2177,
+""
+],
+[
+2178,
+"                                                                                                38"
+],
+[
+2179,
+"\f                                                                      Detailed List of Attack Vectors"
+],
+[
+2180,
+""
+],
+[
+2181,
+"   •  The SamSam ransomware used common vulnerabilities and exposures (CVEs) identified in 2010–2012"
+],
+[
+2182,
+"      to target non-updated systems in the 2015–2018 time frame.10 It had reportedly earned its creators"
+],
+[
+2183,
+"      $5.9 million by 2018.11"
+],
+[
+2184,
+""
+],
+[
+2185,
+"   •  The LastPass breach started with a code execution vulnerability that had been patched more than two"
+],
+[
+2186,
+"      years earlier (in a media software package on an employee’s personal computer, further underscoring"
+],
+[
+2187,
+"      the large attack surface for finding such vulnerabilities).12"
+],
+[
+2188,
+""
+],
+[
+2189,
+"   •  Heartbleed was a bug in OpenSSL disclosed in 2014. Although it was reportedly exploited for months"
+],
+[
+2190,
+"      before its public disclosure,13 and thus at early stages was used as a zero-day (see the next section), it"
+],
+[
+2191,
+"      is most famous for the immense impact it had even after disclosure, because many systems remained"
+],
+[
+2192,
+"      exploitable long after a patch was available."
+],
+[
+2193,
+""
+],
+[
+2194,
+"   •  Penetration testing toolkits such as Metasploit and Cobalt Strike are consistently used by cyber attack-"
+],
+[
+2195,
+"      ers, allowing even actors with extremely limited expertise to systematically probe systems for a wide"
+],
+[
+2196,
+"      variety of known vulnerabilities.14"
+],
+[
+2197,
+""
+],
+[
+2198,
+"    For an overview of how common system vulnerabilities are, see Qualys’ SSL Pulse data.15 At the time of"
+],
+[
+2199,
+"this writing, approximately 40 percent of websites have known vulnerabilities or security issues detected by"
+],
+[
+2200,
+"automated scans."
+],
+[
+2201,
+""
+]
+]
+},
+{
+"id": "V02",
+"category": "Running Unauthorized Code",
+"name": "Exploiting reported but not (fully) patched vulnerabilities",
+"first_line": 2202,
+"last_line": 2266,
+"lines": [
+[
+2202,
+"Exploiting Reported but Not (Fully) Patched Vulnerabilities"
+],
+[
+2203,
+""
+],
+[
+2204,
+"These are known vulnerabilities for which the vendor has either not provided a patch or provided a patch"
+],
+[
+2205,
+"that only partially addressed the issue, primarily because of the challenge of patching the vulnerabilities"
+],
+[
+2206,
+"comprehensively. During the window in which vulnerabilities remain unpatched, malicious actors can read-"
+],
+[
+2207,
+"ily exploit them, because their existence is already known. Keeping one’s software up to date with security"
+],
+[
+2208,
+"patches is not sufficient protection against such vulnerabilities. Examples:"
+],
+[
+2209,
+""
+],
+[
+2210,
+"   •  Many VPN-SSL flaws, such as the ones identified in FortiGate’s FortiNet products,16 are known to be"
+],
+[
+2211,
+"      exploited quickly in the days after a patch is released to gain access into private networks."
+],
+[
+2212,
+""
+],
+[
+2213,
+"   •  Spectre and Meltdown exploit the side effects of speculative execution in modern CPUs. Although it is"
+],
+[
+2214,
+"      uncertain how extensively these vulnerabilities have been exploited in the wild (e.g., the first weapon-"
+],
+[
+2215,
+"      ized exploit was only discovered in 2021), similar vulnerabilities have been found repeatedly, with a"
+],
+[
+2216,
+"      recent new batch discovered in August 2023.17"
+],
+[
+2217,
+""
+],
+[
+2218,
+"10 “Shutting Out SamSam Ransomware,” Sophos News, May 2, 2018."
+],
+[
+2219,
+"11 Sophos, SamSam: The (Almost) Six Million Dollar Ransomware, 2018."
+],
+[
+2220,
+"12 Michael Kan, “LastPass Employee Could’ve Prevented Hack with a Software Update,” PC, March 3, 2023."
+],
+[
+2221,
+"13 “The Heartbleed Bug,” webpage, June 3, 2020."
+],
+[
+2222,
+"14 Metasploit, homepage, undated; Fortra, “Software for Adversary Simulations and Red Team Operations,” webpage,"
+],
+[
+2223,
+"undated; Catalin Cimpanu, “Cobalt Strike and Metasploit Accounted for a Quarter of All Malware C&C Servers in 2020,”"
+],
+[
+2224,
+"ZDNet, January 7, 2021a."
+],
+[
+2225,
+"15 Qualys, “SSL Pulse,” webpage, February 2, 2024."
+],
+[
+2226,
+"16 Lawrence Abrams, “Fortinet Fixes Critical RCE Flaw in Fortigate SSL-VPN Devices, Patch Now,” Bleeping Computer,"
+],
+[
+2227,
+"June 11, 2023."
+],
+[
+2228,
+"17 Graz University of Technology, “Meltdown and Spectre,” webpage, undated; Catalin Cimpanu, “First Fully Weaponized"
+],
+[
+2229,
+"Spectre Exploit Discovered Online,” The Record, March 10, 2021b; “Collide+Power, Downfall, and Inception: New Side-"
+],
+[
+2230,
+"Channel Attacks Affecting Modern CPUs,” Hacker News, August 9, 2023."
+],
+[
+2231,
+""
+],
+[
+2232,
+"                                                                                                39"
+],
+[
+2233,
+"\f                                      Securing AI Model Weights: Preventing Theft and Misuse of Frontier Models"
+],
+[
+2234,
+""
+],
+[
+2235,
+"   •  BREACH is an example of an attack that exploits an interaction between two foundational compo-"
+],
+[
+2236,
+"      nents of separate systems: compression in HTTP and encryption in TLS.18 This broad applicability of"
+],
+[
+2237,
+"      BREACH, as well as the fact that mitigating it involved a significant hit to efficiency, led to BREACH"
+],
+[
+2238,
+"      not being comprehensively patched for years. Even after being patched, similar vulnerabilities due to"
+],
+[
+2239,
+"      application-layer compression periodically surface."
+],
+[
+2240,
+""
+],
+[
+2241,
+"   •  Downgrade attacks are another common example of attacks that tend not to be comprehensively patched"
+],
+[
+2242,
+"      even when discovered.19 Because large portions of the internet use older versions of software, many"
+],
+[
+2243,
+"      protocols must support older versions—even if they are known to have vulnerabilities. An attacker"
+],
+[
+2244,
+"      can intentionally force the usage of an older version and exploit a well-known vulnerability. Vendors"
+],
+[
+2245,
+"      often prioritize accessibility to out-of-date devices at the expense of the security of patched devices: The"
+],
+[
+2246,
+"      former often immediately affects revenues or user complaints, while the latter does not."
+],
+[
+2247,
+""
+],
+[
+2248,
+"   •  Different variations on Bleichenbacher attacks were at different times zero-days, not fully patched, or"
+],
+[
+2249,
+"      fully patched. But they are a particularly good example of a type of vulnerability that, even once identi-"
+],
+[
+2250,
+"      fied, is difficult to resolve completely given its broad relevance to RSA (i.e., the Rivest-Shamir-Adleman"
+],
+[
+2251,
+"      public-key encryption algorithm) and the possibility of minor variations and backward compatibility"
+],
+[
+2252,
+"      requirements.20"
+],
+[
+2253,
+""
+],
+[
+2254,
+"   •  Like the above, Vaudenay/POODLE type attacks have fallen under all the zero-day categories, but"
+],
+[
+2255,
+"      because of their broad relevance and minor variations, they evade comprehensive patching and periodi-"
+],
+[
+2256,
+"      cally reappear.21"
+],
+[
+2257,
+""
+],
+[
+2258,
+"   •  One of the largest hacks in the history of the United Kingdom, reported in August 2023, used Proxy­"
+],
+[
+2259,
+"      NotShell.22 This vulnerability was originally exploited as a zero-day (see below), but we mention it here"
+],
+[
+2260,
+"      because it took Microsoft months to properly patch it despite its being exploited at large scales."
+],
+[
+2261,
+""
+],
+[
+2262,
+"   •  PixieFail is a set of vulnerabilities in the TCP/IP stack of common open-source UEFI implementation"
+],
+[
+2263,
+"      discovered in January 2024,23 allowing remote code execution with a local network access. Because"
+],
+[
+2264,
+"      many vendors use this implementation and each one needs to provide a fix independently, the issue was"
+],
+[
+2265,
+"      made public before all vendors (of unknown number) addressed it."
+],
+[
+2266,
+""
+]
+]
+},
+{
+"id": "V03",
+"category": "Running Unauthorized Code",
+"name": "Finding and exploiting individual zero-days",
+"first_line": 2267,
+"last_line": 2340,
+"lines": [
+[
+2267,
+"Finding and Exploiting Individual Zero-Days"
+],
+[
+2268,
+""
+],
+[
+2269,
+"Zero-days are vulnerabilities that are not yet identified by the vendor or the broader cybersecurity commu-"
+],
+[
+2270,
+"nity. Therefore, a patch for them does not exist, and it is harder to detect their exploitation."
+],
+[
+2271,
+""
+],
+[
+2272,
+"    Individual zero-days can be bought in markets for prices between $10,000 and $2.5 million,24 depending"
+],
+[
+2273,
+"on the platform. One zero-day market platform claims to have received more than 15,000 submissions over"
+],
+[
+2274,
+"its eight years of existence.25"
+],
+[
+2275,
+""
+],
+[
+2276,
+"18 Angelo Prado, Neal Harris, and Yoel Gluck, “Breach Attack,” webpage, undated."
+],
+[
+2277,
+"19 Bart Lenaert-Bergman, “What Are Downgrade Attacks?” Crowdstrike, March 14, 2023."
+],
+[
+2278,
+"20 Gage Boyle and Kenny Paterson, 20 Years of Bleichenbacher’s Attack, Royal Holloway University of London, ISG MSc Infor-"
+],
+[
+2279,
+"mation Security thesis series, 2019."
+],
+[
+2280,
+"21 Nick Sullivan, “Padding Oracles and the Decline of CBC-Mode Cipher Suites,” Cloudflare, blog post, February 12, 2016."
+],
+[
+2281,
+"22 Zack Whittaker, “Parsing the UK Electoral Register Cyberattack,” TechCrunch, August 9, 2023; Carly Page, “Rackspace"
+],
+[
+2282,
+"Blames Ransomware Attack for Ongoing Exchange Outage,” TechCrunch, December 6, 2022."
+],
+[
+2283,
+"23 “PixieFail UEFI Flaws Expose Millions of Computers to RCE, DoS, and Data Theft,” Hacker News, January 18, 2024."
+],
+[
+2284,
+"24 Zerodium, “Zerodium Exploit Acquisition Program,” webpage, undated-b."
+],
+[
+2285,
+"25 Zerodium, homepage, undated-a."
+],
+[
+2286,
+""
+],
+[
+2287,
+"                                                                                                40"
+],
+[
+2288,
+"\f                                                                      Detailed List of Attack Vectors"
+],
+[
+2289,
+""
+],
+[
+2290,
+"    Some attackers discover their own zero-days. Although the form of acquisition may not directly matter"
+],
+[
+2291,
+"to someone securing a system, self-discovered zero-days generally can be stored or exploited for longer"
+],
+[
+2292,
+"time frames than purchased ones without being publicly revealed. According to a 2017 RAND report,26 the"
+],
+[
+2293,
+"median time from initial detection of a zero-day by an exploit developer to detection by an outside party is"
+],
+[
+2294,
+"five years (Figure 3.5). Examples:"
+],
+[
+2295,
+""
+],
+[
+2296,
+"   •  According to Google Project Zero’s 0-days In-the-Wild collection,27 since 2014, an average of 30 zero-"
+],
+[
+2297,
+"      days per year are detected as being exploited in the wild before they are officially discovered. Note that"
+],
+[
+2298,
+"      this is a lower bound on the number of actual zero-days exploited, because some are not detected.28"
+],
+[
+2299,
+""
+],
+[
+2300,
+"   •  NSO Group’s iMessage exploit is an example of a nonstate actor developing a capability that for years"
+],
+[
+2301,
+"      allowed all their clients to run malware on any iPhone in the world without the individuals knowing"
+],
+[
+2302,
+"      they were targeted.29 iPhones are generally considered more secure than most other platforms. NSO"
+],
+[
+2303,
+"      also chained together three zero-click exploits against iPhones in 2022,30 and another of NSO’s exploit"
+],
+[
+2304,
+"      chains was found in the wild in 2023.31"
+],
+[
+2305,
+""
+],
+[
+2306,
+"   •  Operation Triangulation used four zero-days to spy on Kaspersky employees’ iPhones.32"
+],
+[
+2307,
+"   •  EternalBlue is an exploit of a server message block (SMB) vulnerability. Reports indicate that the exploit"
+],
+[
+2308,
+""
+],
+[
+2309,
+"      was discovered by the National Security Agency (NSA) years before it was known publicly and patched.33"
+],
+[
+2310,
+"   •  Stuxnet used at least four zero-days in its operations.34"
+],
+[
+2311,
+"   •  In 2017, the Washington Post reported that the Vault7 leak detailing Central Intelligence Agency (CIA)"
+],
+[
+2312,
+""
+],
+[
+2313,
+"      capabilities showed that, at the time of the leak, the CIA had zero-days that enabled sprawling access to"
+],
+[
+2314,
+"      exploits for mobile phones (iOS and Android), PC operating systems (Windows, MacOS, and Linux),"
+],
+[
+2315,
+"      routers (Linksys, D-Link, and others), web browsers (Chrome, Internet Explorer, Firefox, and Opera),"
+],
+[
+2316,
+"      and more.35"
+],
+[
+2317,
+"   •  Mandiant has reported that the number of zero-days exploited in the wild is at an all-time high, high-"
+],
+[
+2318,
+"      lighting its use by China’s Hafnium group.36"
+],
+[
+2319,
+""
+],
+[
+2320,
+"26 Ablon and Bogart, 2017."
+],
+[
+2321,
+"27 Google Project Zero, 0-Days In-the-Wild, database, undated."
+],
+[
+2322,
+"28 For a review of 0-Days In-the-Wild in 2022, see Maddie Stone, “The Ups and Downs of 0-Days,” Google Threat Analysis"
+],
+[
+2323,
+"Group blog post, July 27, 2023."
+],
+[
+2324,
+"29 Ian Beer and Samuel Groß, “A Deep Dive into an NSO Zero-Click iMessage Exploit: Remote Code Execution,” Google"
+],
+[
+2325,
+"Project Zero blog post, December 15, 2021."
+],
+[
+2326,
+"30 Ravie Lakshmanan, “NSO Group Used 3 Zero-Click iPhone Exploits Against Human Rights Defenders,” Hacker News,"
+],
+[
+2327,
+"April 20, 2023b."
+],
+[
+2328,
+"31 “BLASTPASS: NSO Group iPhone Zero-Click, Zero-Day Exploit Captured in the Wild,” Citizen Lab, Munk School of"
+],
+[
+2329,
+"Global Affairs & Public Policy, University of Toronto, September 7, 2023."
+],
+[
+2330,
+"32 Boris Larin, “Operation Triangulation: The Last (Hardware) Mystery,” Kaspersky SecureList, December 27, 2023."
+],
+[
+2331,
+"33 Ellen Nakashima and Craig Timberg, “NSA Officials Worried About the Day Its Potent Hacking Tool Would Get Loose."
+],
+[
+2332,
+"Then It Did,” Washington Post, May 16, 2017."
+],
+[
+2333,
+"34 CISA, “Stuxnet Malware Mitigation (Update B),” Alert Code ICSA-10-238-01B, updated January 8, 2014."
+],
+[
+2334,
+"35 Miller and Nakashima, 2017."
+],
+[
+2335,
+"36 James Sadowski, “Zero Tolerance: More Zero-Days Exploited in 2021 Than Ever Before,” Mandiant blog post, April 21,"
+],
+[
+2336,
+"2022."
+],
+[
+2337,
+""
+],
+[
+2338,
+"                                                                                                 41"
+],
+[
+2339,
+"\f                                      Securing AI Model Weights: Preventing Theft and Misuse of Frontier Models"
+],
+[
+2340,
+""
+]
+]
+},
+{
+"id": "V04",
+"category": "Running Unauthorized Code",
+"name": "Direct access to zero-days at scale",
+"first_line": 2341,
+"last_line": 2367,
+"lines": [
+[
+2341,
+"Direct Access to Zero-Days at Scale"
+],
+[
+2342,
+""
+],
+[
+2343,
+"Capable state actors are also likely to have (official or surreptitious) access to information on not yet publicly"
+],
+[
+2344,
+"disclosed zero-days for which a patch has not been officially released. For state actors with a large national"
+],
+[
+2345,
+"information security community, gaining such access seems reasonably easy to legislate or put in place. For"
+],
+[
+2346,
+"others, it would require surreptitious access to discussions with people who have strong information secu-"
+],
+[
+2347,
+"rity backgrounds. Although this capability results in access to zero-days, as does the previous attack vector,"
+],
+[
+2348,
+"this capability generates an enormous quantitative difference in the number of zero-days available to an"
+],
+[
+2349,
+"actor, which in turn generates a qualitative difference in the threat model. Protecting against an actor that"
+],
+[
+2350,
+"has access to 2 zero-days looks very different from protecting against an actor that has 50 zero-days. Many"
+],
+[
+2351,
+"mitigations that can be effective in thwarting an attacker with access to a small number of zeros days, such"
+],
+[
+2352,
+"as software-based monitoring systems and modest defense-in-depth practices (the use of multiple lines of"
+],
+[
+2353,
+"defense), can be undermined or overcome by an actor with access to many zero-days. Examples:"
+],
+[
+2354,
+""
+],
+[
+2355,
+"   •  China has a law requiring disclosure of zero-days to the state before informing the responsible parties"
+],
+[
+2356,
+"      (e.g., the company that owns the vulnerable product) as part of a coordinated vulnerability disclosure.37"
+],
+[
+2357,
+"      They are also reported to use this information for active zero-day exploitation.38 Hence, we should"
+],
+[
+2358,
+"      expect the Chinese government to have access to most zero-days reported from China before they are"
+],
+[
+2359,
+"      patched."
+],
+[
+2360,
+""
+],
+[
+2361,
+"   •  Chinese APTs have gained access to NSA vulnerabilities multiple times years before they were publicly"
+],
+[
+2362,
+"      reported (or caught). One famous example is the EpMe vulnerability,39 acquired and used at least four"
+],
+[
+2363,
+"      years before its discovery."
+],
+[
+2364,
+""
+],
+[
+2365,
+"   •  The U.S. government has established a Vulnerability Equities Process to determine whether to disclose"
+],
+[
+2366,
+"      information about zero-days or withhold the information to exploit it.40"
+],
+[
+2367,
+""
+]
+]
+},
+{
+"id": "V05",
+"category": "Compromising Existing Credentials",
+"name": "Social engineering",
+"first_line": 2392,
+"last_line": 2459,
+"lines": [
+[
+2392,
+"Social Engineering"
+],
+[
+2393,
+""
+],
+[
+2394,
+"A relatively cheap and nonrisky toolset for influencing employees to perform actions that would allow an"
+],
+[
+2395,
+"attack. Multifactor authentication is often considered an appropriate response to social engineering attacks,"
+],
+[
+2396,
+"and most companies have multifactor authentication (see the description of SL1 in Appendix B). Yet slightly"
+],
+[
+2397,
+"more advanced social engineering attacks can overcome the most common multifactor authentication"
+],
+[
+2398,
+"schemes. This is why security keys, discussed in the description of SL2 in Appendix B, are often called"
+],
+[
+2399,
+"phishing-resistant multifactor authentication.41"
+],
+[
+2400,
+""
+],
+[
+2401,
+"Automated/General Social Engineering Scheme"
+],
+[
+2402,
+"This scheme is extremely easy to execute, and even amateur attackers can do it at enormous scales. Yet it"
+],
+[
+2403,
+"remains incredibly effective if there are no system-level defense mechanisms in place to prevent it. Examples:"
+],
+[
+2404,
+""
+],
+[
+2405,
+"   •  This is the most common component of attack in ISACA and Looking Glass’s State of Cybersecurity 2022"
+],
+[
+2406,
+"      (and many other summary reports).42 It is reportedly responsible for $6.9 billion in stolen funds in 2021"
+],
+[
+2407,
+"      (the total may be higher).43"
+],
+[
+2408,
+""
+],
+[
+2409,
+"   •  Phishing-as-a-service that can overcome multifactor authentication is reportedly sold for a subscrip-"
+],
+[
+2410,
+"      tion of $400 per month; this specific service alone supports tens of thousands of phishing emails per"
+],
+[
+2411,
+"      month.44"
+],
+[
+2412,
+""
+],
+[
+2413,
+"   •  Proofpoint’s 2022 Social Engineering Report provides examples of coordinated phishing and social engi-"
+],
+[
+2414,
+"      neering, featuring the most common recent malware campaigns.45"
+],
+[
+2415,
+""
+],
+[
+2416,
+"More-Targeted Schemes (e.g., Spearphishing)"
+],
+[
+2417,
+"In this approach, the attacker adjusts the content to the individual (or organization) being targeted. Although"
+],
+[
+2418,
+"slightly more tailored, spearphishing is still incredibly common and done at scale. More advanced targeting"
+],
+[
+2419,
+"aimed at executives is often called whaling.46 Although, historically, spearphishing could not be fully auto-"
+],
+[
+2420,
+"mated, it still requires only minimal investment per target. Furthermore, many offensive cyber approaches"
+],
+[
+2421,
+"may be enhanced by modern AI tools, and we suspect spearphishing to be among the first, because existing"
+],
+[
+2422,
+"LLMs are already automating this process.47 Examples:"
+],
+[
+2423,
+""
+],
+[
+2424,
+"   •  In 2015, attackers used a coordinated spearphishing campaign to access the internal network of a power"
+],
+[
+2425,
+"      distribution company and gain control of part of the Ukrainian power grid by harvesting credentials"
+],
+[
+2426,
+"      from the account management system.48"
+],
+[
+2427,
+""
+],
+[
+2428,
+"41 Bob Lord, “Phishing Resistant MFA Is Key to Peace of Mind,” Cybersecurity and Infrastructure Security Agency, blog post,"
+],
+[
+2429,
+"April 12, 2023."
+],
+[
+2430,
+"42 ISACA and Looking Glass, State of Cybersecurity 2022: Global Update on Workforce Efforts, Resources and Cyberoperations,"
+],
+[
+2431,
+"2022."
+],
+[
+2432,
+"43 Internet Crime Complaint Center, Internet Crime Report 2021, Federal Bureau of Investigation, 2021."
+],
+[
+2433,
+"44 “Cybercriminals Increasingly Using EvilProxy Phishing Kit to Target Executives,” Hacker News, August 10, 2023."
+],
+[
+2434,
+"45 ProofPoint, 2022 Social Engineering Report, 2022."
+],
+[
+2435,
+"46 Kaspersky, “What Is a Whaling Attack?” webpage, undated-b."
+],
+[
+2436,
+"47 Lily Hay Newman, “AI Wrote Better Phishing Emails Than Humans in a Recent Test,” Wired, August 7, 2021."
+],
+[
+2437,
+"48 Kim Zetter, “Inside the Cunning, Unprecedented Hack of Ukraine’s Power Grid,” Wired, March 3, 2016."
+],
+[
+2438,
+""
+],
+[
+2439,
+"                                                                                                43"
+],
+[
+2440,
+"\f                                      Securing AI Model Weights: Preventing Theft and Misuse of Frontier Models"
+],
+[
+2441,
+""
+],
+[
+2442,
+"   •  Uber’s 2022 breach was accomplished using spearphishing alone.49 The attacker also used social engi-"
+],
+[
+2443,
+"      neering to overcome multifactor authentication via an authentication app. This is a good example of"
+],
+[
+2444,
+"      using social engineering as a first step in a more advanced attack: The attacker used these credentials to"
+],
+[
+2445,
+"      access Uber’s SentinelOne portal and run code on new machines and maintain persistence."
+],
+[
+2446,
+""
+],
+[
+2447,
+"   •  The same attacker (allegedly) also breached Rockstar Games mere days later with a similar approach.50"
+],
+[
+2448,
+"   •  The Democratic National Committee was hacked multiple times through spearphishing.51"
+],
+[
+2449,
+"   •  The loosely organized group Lapsus$, at least some of whom are teenagers, has successfully gained"
+],
+[
+2450,
+""
+],
+[
+2451,
+"      access to sensitive information at Microsoft, Nvidia, Okta, Samsung and many other prominent com-"
+],
+[
+2452,
+"      panies using spearphishing, SIM swapping, and other tools in this category.52"
+],
+[
+2453,
+"   •  The Office of Personnel Management (OPM) breach, the largest breach of U.S. federal data in history, is"
+],
+[
+2454,
+"      thought to be the result of social engineering that provided access to legitimate credentials.53"
+],
+[
+2455,
+"   •  Using targeted SIM swapping methods, a criminal ring stole $400 million worth of cryptocurrencies"
+],
+[
+2456,
+"      from 50 U.S. individuals.54"
+],
+[
+2457,
+"   •  One in five organizations surveyed by Barracuda had accounts compromised due to spearphishing in"
+],
+[
+2458,
+"      2021.55"
+],
+[
+2459,
+""
+]
+]
+},
+{
+"id": "V06",
+"category": "Compromising Existing Credentials",
+"name": "Password brute-forcing and cracking",
+"first_line": 2460,
+"last_line": 2502,
+"lines": [
+[
+2460,
+"Password Brute-Forcing and Cracking"
+],
+[
+2461,
+""
+],
+[
+2462,
+"Attackers masquerade as a user(s) with permissions thanks to password brute-forcing and cracking. This"
+],
+[
+2463,
+"approach uses default passwords, common passwords from large database leaks, large numeration schemes,"
+],
+[
+2464,
+"and common schemes that incorporate personal information (e.g., phone number, name). The efficiency of"
+],
+[
+2465,
+"enumeration can vary wildly (depending on such circumstances as access to a hash of the password, web"
+],
+[
+2466,
+"or local interface, and hash algorithm used), but it is often higher than one would naively expect due to"
+],
+[
+2467,
+"some well-known algorithms for enumerating efficiently on passwords (e.g., using rainbow tables if no salt"
+],
+[
+2468,
+"is used56)."
+],
+[
+2469,
+""
+],
+[
+2470,
+"    This approach spans the full continuum of difficulty depending on the strength of passwords; however,"
+],
+[
+2471,
+"if no policy is in place, it is highly likely that some employees will have extremely easy-to-guess passwords"
+],
+[
+2472,
+"(6 percent of all passwords are from the 1,000 most common passwords, and 54 percent are from the top"
+],
+[
+2473,
+"10 million).57 Password enumeration can be fully automated and done on a mass scale, with marginal cost"
+],
+[
+2474,
+"per attack of dollars at most. Examples:"
+],
+[
+2475,
+""
+],
+[
+2476,
+"49 Corin Faife, “Uber’s Hack Shows the Stubborn Power of Social Engineering,” The Verge, September 16, 2022."
+],
+[
+2477,
+"50 Siladitya Ray, “Social Engineering: How a Teen Hacker Allegedly Managed to Breach Both Uber and Rockstar Games,”"
+],
+[
+2478,
+"Forbes, September 20, 2022."
+],
+[
+2479,
+"51 Calyptix Security, “DNC Hacks: How Spear Phishing Emails Were Used,” blog post, December 30, 2016."
+],
+[
+2480,
+"52 “Two LAPSUS$ Hackers Convicted in London Court for High-Profile Tech Firm Hacks,” Hacker News, August 25, 2023;"
+],
+[
+2481,
+"Kaspersky, “What Is SIM Swapping?” undated-c."
+],
+[
+2482,
+"53 Brendan I. Koerner, “Inside the Cyberattack That Shocked the US Government,” Wired, October 23, 2016."
+],
+[
+2483,
+"54 Ashley Belanger, “SIM-Swapping Ring Stole $400M in Crypto from a US Company, Officials Allege,” Ars Technica, Janu-"
+],
+[
+2484,
+"ary 30, 2024."
+],
+[
+2485,
+"55 Barracuda MSP, Spear Phishing: Top Threats and Trends, Vol. 7, March 2022."
+],
+[
+2486,
+"56 For an overview of these concepts, see Christophe Limpalair, “Hash Tables, Rainbow Table Attacks, and Salts,” Cybr,"
+],
+[
+2487,
+"July 11, 2022."
+],
+[
+2488,
+"57 Ata Hakçıl (ignis-sec) and Oxflotus, “PWDB—New Generation of Password Mass-Analysis (Pwdb-Public),” GitHub,"
+],
+[
+2489,
+"undated."
+],
+[
+2490,
+""
+],
+[
+2491,
+"                                                                                                44"
+],
+[
+2492,
+"\f                                                                      Detailed List of Attack Vectors"
+],
+[
+2493,
+""
+],
+[
+2494,
+"   •  According to Google Cloud, weak passwords are consistently exploited by state actors and account for"
+],
+[
+2495,
+"      nearly half of all security incidents on Google Cloud customers’ accounts.58"
+],
+[
+2496,
+""
+],
+[
+2497,
+"   •  The 2014 Sony Hack used a worm that guessed passwords for SMB connections.59"
+],
+[
+2498,
+"   •  While simple password enumeration schemes can be prevented via multifactor authentication (see the"
+],
+[
+2499,
+""
+],
+[
+2500,
+"      description of SL1 in Chapter 6 and Appendix B), at least some implementations of multifactor authen-"
+],
+[
+2501,
+"      tication can be overcome by creative attackers, as was done by Lapsus$ and the SolarWinds hackers.60"
+],
+[
+2502,
+""
+]
+]
+},
+{
+"id": "V07",
+"category": "Compromising Existing Credentials",
+"name": "Exploitation of exposed credentials",
+"first_line": 2503,
+"last_line": 2547,
+"lines": [
+[
+2503,
+"Exploitation of Exposed Credentials"
+],
+[
+2504,
+""
+],
+[
+2505,
+"Authorized users may be careless with their credentials and leave them accessible to an attacker. Additionally,"
+],
+[
+2506,
+"a system may be carelessly designed to allow surreptitious access to credentials even without any neglect by"
+],
+[
+2507,
+"the user. For example, a suboptimally designed system may allow a person-in-the-middle attack whereby an"
+],
+[
+2508,
+"attacker can arrange to access credentials as they are transported between the user and the legitimate server."
+],
+[
+2509,
+"Credentials can be compromised by the breach of other services or applications if credentials are shared"
+],
+[
+2510,
+"across accounts. Examples:"
+],
+[
+2511,
+""
+],
+[
+2512,
+"   •  Passwords are often simply written down:61 57 percent of employees write passwords on sticky notes,"
+],
+[
+2513,
+"      49 percent save passwords in plaintext documents, and 62 percent share passwords by SMS or email."
+],
+[
+2514,
+""
+],
+[
+2515,
+"   •  Exposed private/symmetric keys or passwords on public GitHub repositories. Toyota and Microsoft"
+],
+[
+2516,
+"      both suffered breaches by exposing credentials in this way,62 and GitHub has even implemented a free"
+],
+[
+2517,
+"      tool to scan repositories for exposed credentials.63"
+],
+[
+2518,
+""
+],
+[
+2519,
+"   •  A misconfigured server exposed credentials for Verkada internal systems in 2021, allowing access to"
+],
+[
+2520,
+"      customers’ private data.64"
+],
+[
+2521,
+""
+],
+[
+2522,
+"   •  Dozens of plaintext Amazon Web Services (AWS) admin access keys belonging to companies and uni-"
+],
+[
+2523,
+"      versities were discovered to have been inadvertently included in public packages of PyPi.65"
+],
+[
+2524,
+""
+],
+[
+2525,
+"   •  Tens of thousands of apps on the Google Play Store have hard-coded secrets that are easily accessed,"
+],
+[
+2526,
+"      such as API keys and unsecured databases.66"
+],
+[
+2527,
+""
+],
+[
+2528,
+"   •  5.5 out of every 1,000 GitHub commits contain unprotected software secrets, such as seeds, API keys,"
+],
+[
+2529,
+"      and passwords.67"
+],
+[
+2530,
+""
+],
+[
+2531,
+"58 Christopher Porter, ed., Threat Horizons: April 2023 Threat Horizons Report, Google Cloud Office of the CISO, April 2023."
+],
+[
+2532,
+"59 CISA, “Targeted Destructive Malware,” Alert Code AA21-008A, updated January 3, 2020a."
+],
+[
+2533,
+"60 Dan Goodin, “Lapsus$ and SolarWinds Hackers Both Use the Same Old Trick to Bypass MFA,” Ars Technica, March 29,"
+],
+[
+2534,
+"2022."
+],
+[
+2535,
+"61 Keeper Security, “Workplace Password Habits Leave Organizations Vulnerable to Cyber Attacks,” webpage, 2021."
+],
+[
+2536,
+"62 Dwayne McDaniel, “Toyota Suffered a Data Breach by Accidentally Exposing a Secret Key Publicly on GitHub,” GitGuard-"
+],
+[
+2537,
+"ian, October 11, 2022; Joseph Cox, “Microsoft Employees Exposed Own Company’s Internal Logins,” Vice, August 16, 2022."
+],
+[
+2538,
+"63 Sergiu Gatlan, “GitHub Rolls Out Free Secret Scanning for All Public Repositories,” Bleeping Computer, December 15,"
+],
+[
+2539,
+"2022."
+],
+[
+2540,
+"64 Tom Forbes, “I Scanned Every Package on PyPi and Found 57 Live AWS Keys,” blog post, January 6, 2023."
+],
+[
+2541,
+"65 Forbes, 2023."
+],
+[
+2542,
+"66 “Thousands of Android Apps Leak Hard-Coded Secrets, Research Shows,” Cybernews, September 1, 2022."
+],
+[
+2543,
+"67 Robert Lemos, “Inside Threat: Developers Leaked 10M Credentials, Passwords in 2022,” Dark Reading, March 9, 2022."
+],
+[
+2544,
+""
+],
+[
+2545,
+"                                                                                                45"
+],
+[
+2546,
+"\f                                      Securing AI Model Weights: Preventing Theft and Misuse of Frontier Models"
+],
+[
+2547,
+""
+]
+]
+},
+{
+"id": "V08",
+"category": "Compromising Existing Credentials",
+"name": "Expanding illegitimate access (e.g., escalating privileges)",
+"first_line": 2548,
+"last_line": 2612,
+"lines": [
+[
+2548,
+"Expanding Illegitimate Access (e.g., Escalating Privileges)"
+],
+[
+2549,
+""
+],
+[
+2550,
+"Existing credentials are often obtained by first gaining some illegitimate access to a system (e.g., using other"
+],
+[
+2551,
+"tools described in this report) and then obtaining credentials that provide further access. A more indirect"
+],
+[
+2552,
+"version of this approach is to purchase credentials from other disclosures. This could include passwords (or"
+],
+[
+2553,
+"other credentials) that are used across accounts—for example, if employees use the same password for both"
+],
+[
+2554,
+"their work and personal accounts, their personal account’s password may be exposed in a major data leak,"
+],
+[
+2555,
+"which can be used to access their work account. Examples:"
+],
+[
+2556,
+""
+],
+[
+2557,
+"   •  The Sands Hotel hack breached a not-well-protected test server and then extracted the credentials of a"
+],
+[
+2558,
+"      senior systems engineer via mimikatz to compromise the rest of the network.68"
+],
+[
+2559,
+""
+],
+[
+2560,
+"   •  The NotPetya global wiper attack also used mimikatz to extract user passwords out of RAM and access"
+],
+[
+2561,
+"      additional machines using the same credentials.69"
+],
+[
+2562,
+""
+],
+[
+2563,
+"   •  The LastPass breach used a vulnerability in software on an employee’s personal computer to install a"
+],
+[
+2564,
+"      keylogger, and then used that employee’s password to access sensitive LastPass material.70 The LastPass"
+],
+[
+2565,
+"      breach itself is a case of using illegitimate access to access vast numbers of user passwords."
+],
+[
+2566,
+""
+],
+[
+2567,
+"   •  The Triton/Trisys malware attacked multiple power plants over multiple years.71 Credential theft mal-"
+],
+[
+2568,
+"      ware was used to gain access to additional systems.72"
+],
+[
+2569,
+""
+],
+[
+2570,
+"   •  In the Target breach, attackers first infiltrated a third-party heating, ventilation, and air conditioning"
+],
+[
+2571,
+"      (HVAC) vendor, then used that vendor’s access to Target’s network to gain access to more sensitive areas"
+],
+[
+2572,
+"      storing consumer data.73"
+],
+[
+2573,
+""
+],
+[
+2574,
+"   •  Microsoft’s code-signing keys, critical for ensuring that Windows computers do not run malicious code,"
+],
+[
+2575,
+"      have been repeatedly stolen or abused, then used to support further attacks.74"
+],
+[
+2576,
+""
+],
+[
+2577,
+"   •  Using an employee’s reused password that was leaked in a LinkedIn breach, hackers gained access to"
+],
+[
+2578,
+"      Dropbox user credentials in 2012.75"
+],
+[
+2579,
+""
+],
+[
+2580,
+"   •  A compromised GoDaddy system password allowed hackers to gain original admin passwords and"
+],
+[
+2581,
+"      some SSL private keys of 1.2 million WordPress accounts.76"
+],
+[
+2582,
+""
+],
+[
+2583,
+"    Especially vulnerable to the above types of attack are credentials or other forms of access for administra-"
+],
+[
+2584,
+"tive or compliance purposes. In conversations with experts, we heard that even in systems with multiple"
+],
+[
+2585,
+""
+],
+[
+2586,
+"68 Sean Gallagher, “Iranian Hackers Used Visual Basic Malware to Wipe Vegas Casino’s Network,” Ars Technica, Decem-"
+],
+[
+2587,
+"ber 11, 2014."
+],
+[
+2588,
+"69 Greenberg, 2018b."
+],
+[
+2589,
+"70 Dan Goodin, “LastPass Says Employee’s Home Computer Was Hacked and Corporate Vault Taken,” Ars Technica, Febru-"
+],
+[
+2590,
+"ary 7, 2023a."
+],
+[
+2591,
+"71 Steve Miller, Nathan Brubaker, Daniel Kapellmann Zafra, and Dan Caban, TRITON Actor TTP Profile, Custom Attack"
+],
+[
+2592,
+"Tools, Detections, and ATT&CK Mapping, Mandiant, updated November 25, 2022."
+],
+[
+2593,
+"72 Steve Miller, Nathan Brubaker, Daniel Kapellmann Zafra, and Dan Caban, “Appendix B: Technical Analysis of Custom"
+],
+[
+2594,
+"Attack Tools,” in TRITON Actor TTP Profile, Custom Attack Tools, Detections, and ATT&CK Mapping, Mandiant, April 2019;"
+],
+[
+2595,
+"via Internet Archive, stored on October 17, 2021."
+],
+[
+2596,
+"73 U.S. Senate, Committee on Commerce, Science, and Transportation, A “Kill Chain”: Analysis of the 2013 Target Data"
+],
+[
+2597,
+"Breach, majority staff report, 2014."
+],
+[
+2598,
+"74 Dan Goodin, “Microsoft Signing Keys Keep Getting Hijacked, to the Delight of Chinese Threat Actors,” Ars Technica,"
+],
+[
+2599,
+"August 25, 2023d."
+],
+[
+2600,
+"75 Samuel Gibbs, “Dropbox Hack Leads to Leaking of 68m User Passwords on the Internet,” The Guardian, August 31, 2016."
+],
+[
+2601,
+"76 Zack Whittaker, “GoDaddy Says Data Breach Exposed over a Million User Accounts,” TechCrunch, November 22, 2021."
+],
+[
+2602,
+""
+],
+[
+2603,
+"                                                                                                46"
+],
+[
+2604,
+"\f                                                                      Detailed List of Attack Vectors"
+],
+[
+2605,
+""
+],
+[
+2606,
+"layers of access control, encryption, and other defenses, certain individuals (e.g., in DevOps, the legal depart-"
+],
+[
+2607,
+"ment, or law enforcement) may have unique “break glass” access to sensitive information (e.g., access to all"
+],
+[
+2608,
+"relevant encryption keys) for administrative or compliance reasons or for an emergency. We are particularly"
+],
+[
+2609,
+"concerned about this avenue because it bypasses many defense systems in place, it often provides access to"
+],
+[
+2610,
+"incredibly sensitive elements that cannot easily be reached anywhere else, and some of these departments are"
+],
+[
+2611,
+"not tech-savvy and more vulnerable to attack."
+],
+[
+2612,
+""
+]
+]
+},
+{
+"id": "V09",
+"category": "Undermining the Access Control System Itself",
+"name": "Encryption/authentication vulnerabilities (in the access control system)",
+"first_line": 2622,
+"last_line": 2677,
+"lines": [
+[
+2622,
+"Encryption/Authentication Vulnerabilities (in the Access Control System)"
+],
+[
+2623,
+""
+],
+[
+2624,
+"This vector entails breaking the existing encryption/authentication scheme underlying the security of the"
+],
+[
+2625,
+"access control system. The most direct and straightforward (though not easy) way to overcome an access con-"
+],
+[
+2626,
+"trol system is to find a flaw in the system that enables one to do what the system was meant to prevent—for"
+],
+[
+2627,
+"example, decrypt a secret, forge credentials, or get access to a resource despite not being an authorized user or"
+],
+[
+2628,
+"having the relevant key. Such direct undermining of foundational pieces of a security system is usually done"
+],
+[
+2629,
+"only by very advanced and capable actors."
+],
+[
+2630,
+""
+],
+[
+2631,
+"    A more common avenue for attack is to compromise a credentials authority, making it possible to gener-"
+],
+[
+2632,
+"ate illegitimate credentials, certificates, or other cryptographic assets. Attackers may achieve such a compro-"
+],
+[
+2633,
+"mise in various ways (including running unauthorized code, compromising existing credentials, or other"
+],
+[
+2634,
+"attacks listed in this report). However, once they have done so, they can undermine the broader authentica-"
+],
+[
+2635,
+"tion system in ways that may significantly exceed their previous access."
+],
+[
+2636,
+""
+],
+[
+2637,
+"    Acquiring this capability is very costly and quite rare. We expect that only a few capable state actors will"
+],
+[
+2638,
+"be able to successfully attack foundational encryption schemes."
+],
+[
+2639,
+""
+],
+[
+2640,
+"    An important caveat is that the modern security system attack surface is very large—consisting of key"
+],
+[
+2641,
+"generation, nonce generation, asymmetric authentication scheme, hash functions, symmetric encryption,"
+],
+[
+2642,
+"key management, authentication token generation and validation, other (non-crypto) protocol elements, etc."
+],
+[
+2643,
+"So, while undermining a predefined component is extremely difficult, identifying the weakest link may be"
+],
+[
+2644,
+"easier. However, once an actor has acquired this capability (depending on the capability, but at least in some"
+],
+[
+2645,
+"circumstances), the cost of using it is vastly lower. Actors would still need to prioritize its use because each use"
+],
+[
+2646,
+"increases the chance that it will be detected, but they could still easily use it 10,000 times per year. Examples:"
+],
+[
+2647,
+""
+],
+[
+2648,
+"   •  The WEP algorithm, which used to be responsible for all Wi-Fi encryption, had severe vulnerabilities,78"
+],
+[
+2649,
+"      the most critical of which was a vulnerability with the RC4 encryption algorithm itself."
+],
+[
+2650,
+""
+],
+[
+2651,
+"77 OWASP, “OWASP Top Ten,” webpage, undated-b."
+],
+[
+2652,
+"78 Nikita Borisov, Ian Goldberg, and David Wagner, “Intercepting Mobile Communications: The Insecurity of 802.11,”"
+],
+[
+2653,
+"MobiCom ’01: Proceedings of the 7th Annual International Conference on Mobile Computing and Networking, July 2001."
+],
+[
+2654,
+""
+],
+[
+2655,
+"                                                                                                 47"
+],
+[
+2656,
+"\f                                      Securing AI Model Weights: Preventing Theft and Misuse of Frontier Models"
+],
+[
+2657,
+""
+],
+[
+2658,
+"   •  In 2008, academics showed that MD5’s vulnerability to collision attacks allowed the creation of fake"
+],
+[
+2659,
+"      certificate authorities,79 undermining the security of TLS, the primary protocol responsible for secure"
+],
+[
+2660,
+"      communication over the internet."
+],
+[
+2661,
+""
+],
+[
+2662,
+"   •  In 2012, it was discovered that a long-standing operation exploited MD5’s vulnerabilities to forge a"
+],
+[
+2663,
+"      Microsoft-signed certificate using an MD5 collision to achieve a similar goal.80"
+],
+[
+2664,
+""
+],
+[
+2665,
+"   •  Differential cryptanalysis was a powerful technique that could undermine the security of most ciphers"
+],
+[
+2666,
+"      and hash functions at the time of its public discovery in the late 1980s. However, it later turned out that"
+],
+[
+2667,
+"      IBM had discovered it as early as 1974, at which point the NSA was already well aware of this technique"
+],
+[
+2668,
+"      and had used it to improve the security of the Data Encryption Standard, while not revealing that it had"
+],
+[
+2669,
+"      done so to the public.81"
+],
+[
+2670,
+""
+],
+[
+2671,
+"   •  In 2015, the Logjam vulnerability in Diffie-Helman sharing prime numbers was discovered, leading to"
+],
+[
+2672,
+"      the hypothesized vulnerability to state-level adversaries of a significant portion of TLS (internet brows-"
+],
+[
+2673,
+"      ing), VPN (secure network connection), and SSH (secure remote shell) connections globally.82"
+],
+[
+2674,
+""
+],
+[
+2675,
+"   •  As part of the SolarWinds breach, attackers were able to forge Microsoft cloud authentication tokens,"
+],
+[
+2676,
+"      compromising the cloud resources of the affected organizations.83"
+],
+[
+2677,
+""
+]
+]
+},
+{
+"id": "V10",
+"category": "Undermining the Access Control System Itself",
+"name": "Intentional backdoors in algorithms, protocols, or products (in the access control system)",
+"first_line": 2678,
+"last_line": 2737,
+"lines": [
+[
+2678,
+"Intentional Backdoors in Algorithms, Protocols, or Products (in the Access"
+],
+[
+2679,
+"Control System)"
+],
+[
+2680,
+""
+],
+[
+2681,
+"Backdoor is a term for flaws intentionally introduced into a security-related algorithm or protocol, rendering"
+],
+[
+2682,
+"it insecure (either to anyone who identifies this flaw or only to those who have access to some backdoor key"
+],
+[
+2683,
+"or secret). Intentional backdoors and supply chain attacks (described below) have significant overlap."
+],
+[
+2684,
+""
+],
+[
+2685,
+"    Intentional backdoors in popularly used infrastructure are extremely difficult to achieve for any actor"
+],
+[
+2686,
+"without significant influence over standards or technological infrastructure (e.g., everyone except a small"
+],
+[
+2687,
+"number of state actors and a somewhat larger number of large tech companies). For those actors, it is chal-"
+],
+[
+2688,
+"lenging but possible, as indicated by the NSA’s mixed success rate (parts of which are now public due to the"
+],
+[
+2689,
+"Snowden disclosures). Examples:"
+],
+[
+2690,
+""
+],
+[
+2691,
+"   •  Operation Rubicon was a covert operation in which the CIA and German intelligence secretly owned"
+],
+[
+2692,
+"      Crypto AG, manipulating the company’s devices to weaken their encryption.84"
+],
+[
+2693,
+""
+],
+[
+2694,
+"79 Alexander Sotirov, Marc Stevens, Jacob Appelbaum, Arjen Lenstra, David Molnar, Dag Arne Osvik, and Benne de Weger,"
+],
+[
+2695,
+"“MD5 Considered Harmful Today: Creating a Rogue CA Certificate,” Eindhoven University of Technology, Mathematics and"
+],
+[
+2696,
+"Computer Science, December 30, 2008."
+],
+[
+2697,
+"80 Microsoft, “Flame Malware Collision Attack Explained,” blog post, June 6, 2012."
+],
+[
+2698,
+"81 “The NSA’s Work to Make Crypto Worse and Better,” Ars Technica, September 6, 2013."
+],
+[
+2699,
+"82 David Adrian, Karthikeyan Bhargavan, Zakir Durumeric, Pierrick Gaudry, Matthew Green, J. Alex Halderman, Nadia"
+],
+[
+2700,
+"Heninger, Drew Springall, Emmanuel Thomé, Luke Valenta, Benjamin VanderSloot, Eric Wustrow, Santiago Zanella-"
+],
+[
+2701,
+"Béguelin, and Paul Zimmermann, Imperfect Forward Secrecy: How Diffie-Hellman Fails in Practice, 22nd ACM Conference"
+],
+[
+2702,
+"on Computer and Communications Security (CCS ’15), October 2015."
+],
+[
+2703,
+"83 CISA, “Detecting Post-Compromise Threat Activity in Microsoft Cloud Environments,” Alert Code TA14-353A, updated"
+],
+[
+2704,
+"April 15, 2021a."
+],
+[
+2705,
+"84 Peter Kornbluh and Carlos Osorio, The CIA’s ‘Minerva’ Secret, Briefing Book #696, National Security Archive, February 11,"
+],
+[
+2706,
+"2020."
+],
+[
+2707,
+""
+],
+[
+2708,
+"                                                                                                48"
+],
+[
+2709,
+"\f                                                                      Detailed List of Attack Vectors"
+],
+[
+2710,
+""
+],
+[
+2711,
+"   •  An encryption algorithm for mobile data, GPRS GEA-1, had a flaw that was suspected to be an inten-"
+],
+[
+2712,
+"      tional backdoor.85"
+],
+[
+2713,
+""
+],
+[
+2714,
+"   •  Reports allege that the NSA placed a backdoor in the Dual_EC_DRBG pseudorandom number genera-"
+],
+[
+2715,
+"      tor.86"
+],
+[
+2716,
+""
+],
+[
+2717,
+"   •  Curve25519 is an elliptic curve used in elliptic curve cryptography. It gained popularity due to concerns"
+],
+[
+2718,
+"      that the NSA had allegedly intentionally chosen values in more standardized curves that enabled them"
+],
+[
+2719,
+"      to break encryption.87"
+],
+[
+2720,
+""
+],
+[
+2721,
+"   •  Prime numbers in the Diffie-Helman algorithm could be backdoored, allowing the NSA to decrypt vast"
+],
+[
+2722,
+"      amounts of data.88"
+],
+[
+2723,
+""
+],
+[
+2724,
+"   •  The TETRA radio communications encryption standard, used by police forces across the world, had an"
+],
+[
+2725,
+"      export version with a backdoor that limited the key size to 32 bits; this backdoor had existed since 1995,"
+],
+[
+2726,
+"      but it was only publicly disclosed in 2023.89"
+],
+[
+2727,
+""
+],
+[
+2728,
+"   •  The Data Encryption Standard key size was chosen in consultation with the NSA. Allegedly, this was"
+],
+[
+2729,
+"      done to ensure that the NSA would be able to break the encryption by a brute-force attack.90"
+],
+[
+2730,
+""
+],
+[
+2731,
+"   •  Because of its potentially abusable structure, it has been hypothesized that the Russian cryptographic"
+],
+[
+2732,
+"      hash standard has a backdoor.91"
+],
+[
+2733,
+""
+],
+[
+2734,
+"    These examples focus on cryptography and access control, but backdoors can also be intentionally intro-"
+],
+[
+2735,
+"duced in software to enable code execution, overlapping with attack vectors in the Running Unauthorized"
+],
+[
+2736,
+"Code category."
+],
+[
+2737,
+""
+]
+]
+},
+{
+"id": "V11",
+"category": "Undermining the Access Control System Itself",
+"name": "Code vulnerabilities (in the access control system)",
+"first_line": 2738,
+"last_line": 2776,
+"lines": [
+[
+2738,
+"Code Vulnerabilities (in the Access Control System)"
+],
+[
+2739,
+""
+],
+[
+2740,
+"Most access control systems are either software systems or have significant software components. In addition"
+],
+[
+2741,
+"to the more specialized ways of undermining such systems described above, an attacker could undermine"
+],
+[
+2742,
+"them by finding code vulnerabilities and then subverting their behavior (without actually dealing with their"
+],
+[
+2743,
+"cryptographic or core functionality at all). A major category of code vulnerabilities that undermine access"
+],
+[
+2744,
+"control systems on a regular basis are privilege escalation vulnerabilities."
+],
+[
+2745,
+""
+],
+[
+2746,
+"   •  Common ways to overcome such systems without engaging with their actual core security include edit-"
+],
+[
+2747,
+"      ing them to save the passwords or keys legitimate users use to log in, degenerating their random keys to"
+],
+[
+2748,
+"      be predictable or enumerable, or configuring them to continue to function identically in all user-facing"
+],
+[
+2749,
+""
+],
+[
+2750,
+"85 Christof Beierle, Patrick Derbez, Gregor Leander, Gaëtan Leurent, Håvard Raddum, Yann Rotella, David Rupprecht, and"
+],
+[
+2751,
+"Lukas Stennes, “Cryptanalysis of the GPRS Encryption Algorithms GEA-1 and GEA-2,” Paper 2021/819, Eurocrypt 2021,"
+],
+[
+2752,
+"International Association for Cryptologic Research, 2021; Bruce Schneier, “Intentional Flaw in GPRS Encryption Algorithm"
+],
+[
+2753,
+"GEA-1,” Schneier on Security, blog post, June 17, 2021."
+],
+[
+2754,
+"86 Nadiya Kostyuk and Susan Landau, “Dueling over Dual_EC_DRGB: The Consequences of Corrupting a Cryptographic"
+],
+[
+2755,
+"Standardization Process,” Harvard Law School National Security Journal, Vol. 13, June 7, 2022."
+],
+[
+2756,
+"87 Daniel J. Bernstein and Tanja Lange, “SafeCurves: Choosing Safe Curves for Elliptic-Curve Cryptography,” webpage,"
+],
+[
+2757,
+"December 1, 2014."
+],
+[
+2758,
+"88 Dan Goodin, “NSA Could Put Undetectable ‘Trapdoors’ in Millions of Crypto Keys,” Ars Technica, October 11, 2016."
+],
+[
+2759,
+"89 Kim Zetter, “Code Kept Secret for Years Reveals Its Flaw—a Backdoor,” Wired, July 24, 2023."
+],
+[
+2760,
+"90 Bruce Schneier, “The Legacy of DES,” Schneier on Security, blog post, October 6, 2004."
+],
+[
+2761,
+"91 Léo Perrin, “Partitions in the S-Box of Streebog and Kuznyechik,” Paper 2019/092, FSE 2019, International Association for"
+],
+[
+2762,
+"Cryptologic Research, 2019."
+],
+[
+2763,
+""
+],
+[
+2764,
+"                                                                                                49"
+],
+[
+2765,
+"\f                                      Securing AI Model Weights: Preventing Theft and Misuse of Frontier Models"
+],
+[
+2766,
+""
+],
+[
+2767,
+"      aspects but use no security or weak security instead of the original security. This is common enough"
+],
+[
+2768,
+"      that it has its own OWASP entry.92 Examples:"
+],
+[
+2769,
+"      –  A famous early example of a privilege escalation vulnerability is described in the book The Cuckoo’s"
+],
+[
+2770,
+""
+],
+[
+2771,
+"         Egg, and shortly described in Houser’s review of that book.93"
+],
+[
+2772,
+"      –  Lazar and colleagues review 269 cryptographic code vulnerabilities reported between 2011 and"
+],
+[
+2773,
+""
+],
+[
+2774,
+"         2014.94 Note that not all cryptographic code vulnerabilities are part of a vulnerability in an access"
+],
+[
+2775,
+"         control system and vice versa, but there is significant overlap."
+],
+[
+2776,
+""
+]
+]
+},
+{
+"id": "V12",
+"category": "Undermining the Access Control System Itself",
+"name": "Access to secret material undermining a protocol",
+"first_line": 2777,
+"last_line": 2798,
+"lines": [
+[
+2777,
+"Access to Secret Material Undermining a Protocol"
+],
+[
+2778,
+""
+],
+[
+2779,
+"An attacker can gain illegitimate access to a key or other secret that undermines the reliability of a protocol"
+],
+[
+2780,
+"or platform—even if that secret does not belong to the victim. This might involve gaining access to the private"
+],
+[
+2781,
+"key of a certificate authority undermining TLS, or to any record of the parameters used to generate or acquire"
+],
+[
+2782,
+"a code- or firmware-signing key for some ubiquitous infrastructure, such as Windows, Intel, or Cisco. This"
+],
+[
+2783,
+"attack lies at the intersection of undermining access systems and compromising existing credentials, and it is"
+],
+[
+2784,
+"likely only available to very well-resourced attackers. Examples:"
+],
+[
+2785,
+""
+],
+[
+2786,
+"   •  In 2011, an attacker gained access to the root certificate authority Comodo Cybersecurity by intruding"
+],
+[
+2787,
+"      on a reseller account, which gave the attacker the ability to issue bogus certificates.95"
+],
+[
+2788,
+""
+],
+[
+2789,
+"   •  That same year, root certificate authority DigiNotar was also breached. By similarly producing illegiti-"
+],
+[
+2790,
+"      mate certificates, the attack exposed the Google accounts of hundreds of thousands of Iranian users.96"
+],
+[
+2791,
+""
+],
+[
+2792,
+"   •  In 2012, Microsoft was attacked by a group that took advantage of a vulnerable hash function to create"
+],
+[
+2793,
+"      a bogus certificate authority, which was then used to spread the Flame malware.97"
+],
+[
+2794,
+""
+],
+[
+2795,
+"   •  The Content Scramble System (CSS) is a digital rights management and encryption system to protect"
+],
+[
+2796,
+"      DVDs from being copied. This system was irreversibly rendered useless by the accidental exposure of"
+],
+[
+2797,
+"      its decryption key.98"
+],
+[
+2798,
+""
+]
+]
+},
+{
+"id": "V13",
+"category": "Bypassing Primary Security System Altogether",
+"name": "Incorrect configuration or security policy implementation",
+"first_line": 2819,
+"last_line": 2847,
+"lines": [
+[
+2819,
+"Incorrect Configuration or Security Policy Implementation"
+],
+[
+2820,
+""
+],
+[
+2821,
+"Configuration errors may unintentionally enable access. Similarly, but separately, a security policy may be"
+],
+[
+2822,
+"established but not actually implemented. For instance, a database is accidentally left accessible even though"
+],
+[
+2823,
+"it contains sensitive information. Examples:"
+],
+[
+2824,
+""
+],
+[
+2825,
+"   •  Of the more than 20,000 data breaches reported in the United States and made publicly available by"
+],
+[
+2826,
+"      government entities, more than 11 percent involved an unintentional disclosure of information by the"
+],
+[
+2827,
+"      organization itself.99"
+],
+[
+2828,
+""
+],
+[
+2829,
+"   •  In 2017, nearly 23,000 MongoDB databases were breached and ransomed because of a common miscon-"
+],
+[
+2830,
+"      figuration that left the database open without password protection.100"
+],
+[
+2831,
+""
+],
+[
+2832,
+"   •  One GitHub catalog of AWS customer security incidents contains dozens of examples of unintended or"
+],
+[
+2833,
+"      illegitimate access to sensitive cloud data, many of which are due to misconfiguration.101"
+],
+[
+2834,
+""
+],
+[
+2835,
+"   •  Especially harmful instances of misconfigured AWS databases include S3 buckets containing sensitive"
+],
+[
+2836,
+"      airport and airline data,102 as well as consumer credit data.103"
+],
+[
+2837,
+""
+],
+[
+2838,
+"   •  National Aeronautics and Space Administration (NASA) employee data were exposed due to a miscon-"
+],
+[
+2839,
+"      figured Jira deployment.104"
+],
+[
+2840,
+""
+],
+[
+2841,
+"   •  In 2023, Microsoft accidentally publicly revealed 38TB of confidential data, including employees’ work-"
+],
+[
+2842,
+"      station disk backups with secrets, keys, passwords, and over 30,000 internal Teams messages.105 This"
+],
+[
+2843,
+"      was due to an Azure access token that accidentally provided permissions to more data than intended."
+],
+[
+2844,
+""
+],
+[
+2845,
+"   •  In 2019, a misconfigured firewall for Capital One servers allowed unauthorized access to bank account"
+],
+[
+2846,
+"      information for 80,000 Capital One users.106"
+],
+[
+2847,
+""
+]
+]
+},
+{
+"id": "V14",
+"category": "Bypassing Primary Security System Altogether",
+"name": "Additional (less secure) copies of sensitive data",
+"first_line": 2848,
+"last_line": 2885,
+"lines": [
+[
+2848,
+"Additional (Less Secure) Copies of Sensitive Data"
+],
+[
+2849,
+""
+],
+[
+2850,
+"Additional copies of the weights (or other sensitive materials) may not be monitored or secured as thoroughly"
+],
+[
+2851,
+"as the “main copy.” The copy might be intentionally created (e.g., backup copies or local copies used by"
+],
+[
+2852,
+"research teams), but the security team is unaware of its existence or has not invested in adequately securing"
+],
+[
+2853,
+"it. Alternatively, there may be additional copies that are accidentally retained (such as training checkpoints"
+],
+[
+2854,
+"and other files left over from training, or a copy some researcher has made that was meant to be temporary),"
+],
+[
+2855,
+"and no one is aware that they exist. Examples:"
+],
+[
+2856,
+""
+],
+[
+2857,
+"99 Privacy Rights Clearinghouse, “Data Breach Chronology,” webpage, undated."
+],
+[
+2858,
+"100 Catalin Cimpanu, “Hacker Ransoms 23k MongoDB Databases and Threatens to Contact GDPR Authorities,” ZDNet,"
+],
+[
+2859,
+"July 1, 2020."
+],
+[
+2860,
+"101 Rami McCarthy (ramimac), “Background (aws-customer-security-incidents),” GitHub, undated."
+],
+[
+2861,
+"102 Nathan Eddy, “Cloud Misconfig Exposes 3TB of Sensitive Airport Data in Amazon S3 Bucket: ‘Lives at Stake,’” Dark Read-"
+],
+[
+2862,
+"ing, July 6, 2022; Claudia Glover, “Pegasus Airline Breach Sees 6.5TB of Data Left in Unsecured AWS Bucket,” TechMonitor30,"
+],
+[
+2863,
+"August 17, 2022."
+],
+[
+2864,
+"103 “Data on 123 Million US Households Exposed Due to Misconfigured AWS S3 Bucket,” Trend Micro, December 20, 2017."
+],
+[
+2865,
+"104 Keumars Afifi-Sabet, “NASA Employee Data Exposed for at Least Three Weeks Due to Misconfigured Web App,” IT Pro,"
+],
+[
+2866,
+"January 14, 2019."
+],
+[
+2867,
+"105 “Microsoft AI Researchers Accidentally Expose 38 Terabytes of Confidential Data,” Hacker News, September 19, 2023."
+],
+[
+2868,
+"106 Zev Brodskey, “The Capital One Data Breach: How Crisis Could Have Been Averted,” Perimeter 81, July 31, 2019."
+],
+[
+2869,
+""
+],
+[
+2870,
+"                                                                                                 51"
+],
+[
+2871,
+"\f                                      Securing AI Model Weights: Preventing Theft and Misuse of Frontier Models"
+],
+[
+2872,
+""
+],
+[
+2873,
+"   •  A U.S. Department of Veterans Affairs employee had copies of records containing personal data on"
+],
+[
+2874,
+"      17.5 million veterans and active-duty military personnel on his laptop, which was stolen.107"
+],
+[
+2875,
+""
+],
+[
+2876,
+"   •  Uber had backups of databases with user data in a nonproduction environment, which was less secure"
+],
+[
+2877,
+"      and exploited by attackers.108"
+],
+[
+2878,
+""
+],
+[
+2879,
+"   •  There are multiple examples of companies failing to properly destroy copies of data on hard drives that"
+],
+[
+2880,
+"      they then disposed of.109"
+],
+[
+2881,
+""
+],
+[
+2882,
+"   •  In 2017, an employee of London Heathrow Airport dropped an unencrypted USB device on the street,"
+],
+[
+2883,
+"      which contained a copy of confidential security measures, including security patrols, CCTV locations,"
+],
+[
+2884,
+"      and plans for protecting the Queen.110"
+],
+[
+2885,
+""
+]
+]
+},
+{
+"id": "V15",
+"category": "Bypassing Primary Security System Altogether",
+"name": "Alternative (less secure) authentication or access schemes",
+"first_line": 2886,
+"last_line": 2902,
+"lines": [
+[
+2886,
+"Alternative (Less Secure) Authentication or Access Schemes"
+],
+[
+2887,
+""
+],
+[
+2888,
+"Many systems have nonstandard authentication or access pathways. Although there is no inherent reason"
+],
+[
+2889,
+"for these to be less secure than the primary means of authentication, they are often more neglected and less"
+],
+[
+2890,
+"secure. Examples of such authentication paths include an authentication protocol for when users have forgot-"
+],
+[
+2891,
+"ten their password (or lost their security key), if there is a need for urgent access without proper authoriza-"
+],
+[
+2892,
+"tion (common in codebases with multiparty authorization, see below), or when an administrator is accessing"
+],
+[
+2893,
+"another user’s account."
+],
+[
+2894,
+""
+],
+[
+2895,
+"    Searching for such opportunities requires doing so systematically and meticulously; thus, the time invest-"
+],
+[
+2896,
+"ment is nontrivial. However, beyond that (if the relevant mistakes are made), it should be fairly easy. Examples:"
+],
+[
+2897,
+""
+],
+[
+2898,
+"   •  Attackers compromised Citrix using an IMAP-based password-spraying campaign.111"
+],
+[
+2899,
+"   •  leaked Telnet credentials for over half a million Internet of Things (IoT) devices112"
+],
+[
+2900,
+"   •  attacks on corporate servers using Telnet113"
+],
+[
+2901,
+"   •  Millions of devices remain exposed due to open SMB and Telnet ports.114"
+],
+[
+2902,
+""
+]
+]
+},
+{
+"id": "V16",
+"category": "AI-Specific Attack Vectors",
+"name": "Discovering existing vulnerabilities in the ML stack",
+"first_line": 2936,
+"last_line": 2959,
+"lines": [
+[
+2936,
+"Discovering Existing Vulnerabilities in the Machine Learning Stack"
+],
+[
+2937,
+""
+],
+[
+2938,
+"Adversaries may exploit preexisting vulnerabilities in the ML software and hardware stack (including the full"
+],
+[
+2939,
+"supply chain) to execute malicious code or otherwise undermine the security of the models or the broader"
+],
+[
+2940,
+"system. This is an AI-specific subset of running unauthorized code and discovering existing vulnerabilities"
+],
+[
+2941,
+"in the supply chain; however, executing it may require less expertise on the vulnerability side (due to the cur-"
+],
+[
+2942,
+"rent lax state of ML infrastructure) and more ML expertise. This attack vector includes using the AI model"
+],
+[
+2943,
+"to trigger vulnerabilities in non-ML systems—for example, if the model output is not properly sanitized and"
+],
+[
+2944,
+"can be used to execute malicious code. Examples:"
+],
+[
+2945,
+""
+],
+[
+2946,
+"   •  ShellTorch was a code execution exploit on TorchServe, a PyTorch model server.116"
+],
+[
+2947,
+"   •  An AI model could be induced to generate an output that would lead to unintended code execution,"
+],
+[
+2948,
+""
+],
+[
+2949,
+"      similar to the code execution vulnerability in Apache Struts reported in 2017 due to improper sanitiza-"
+],
+[
+2950,
+"      tion of error messages.117"
+],
+[
+2951,
+"   •  In January 2024, a GPU vulnerability dubbed LeftoverLocals was revealed,118 allowing a malicious pro-"
+],
+[
+2952,
+"      cess on a local system to extract private GPU memory, which might include model weights or response"
+],
+[
+2953,
+"      data."
+],
+[
+2954,
+"   •  Also in January 2024, four different critical vulnerabilities were found in the MLFlow platform.119"
+],
+[
+2955,
+"   •  In December 2023, a remote code execution vulnerability was revealed in Hugging-Face’s Transformers"
+],
+[
+2956,
+"      library due to missing input restrictions.120"
+],
+[
+2957,
+"   •  Popular critical ML infrastructure, such as CUDA, TensorFlow, and PyTorch, can have sprawling depen-"
+],
+[
+2958,
+"      dencies or be too flexible to be reliably secure.121 Consequently, such platforms are unlikely to be secure."
+],
+[
+2959,
+""
+]
+]
+},
+{
+"id": "V17",
+"category": "AI-Specific Attack Vectors",
+"name": "Intentional ML supply chain compromise",
+"first_line": 2960,
+"last_line": 2998,
+"lines": [
+[
+2960,
+"Intentional Machine Learning Supply Chain Compromise"
+],
+[
+2961,
+""
+],
+[
+2962,
+"Adversaries with sufficient access or influence may undermine the ML supply chain. This can include com-"
+],
+[
+2963,
+"promising GPU hardware, data annotations, elements of the ML software stack, or the model itself. This is"
+],
+[
+2964,
+""
+],
+[
+2965,
+"115 NVIDIA, “Product Security, webpage, undated; NIST, “CVE-2023-7018 Detail,” webpage, National Vulnerability Data-"
+],
+[
+2966,
+"base, last modified December 29, 2023d."
+],
+[
+2967,
+"116 Oligo, “ShellTorch,” webpage, undated."
+],
+[
+2968,
+"117 Fred Bals, “CVE-2017-5638: The Apache Struts Vulnerability Explained,” Synopsys, blog post, September 13, 2017."
+],
+[
+2969,
+"118 Sead Fadilpašić, “PyTorch Hit by Severe Security Compromise,” TechRadar, January 3, 2023."
+],
+[
+2970,
+"119 Shweta Sharma, “Frequent Critical Flaws Open MLFlow Users to Imminent Threats,” CSO, January 18, 2024."
+],
+[
+2971,
+"120 NIST, 2023d."
+],
+[
+2972,
+"121 TensorFlow, “Using TensorFlow Securely,” GitHub, undated."
+],
+[
+2973,
+""
+],
+[
+2974,
+"                                                                                                53"
+],
+[
+2975,
+"\f                                      Securing AI Model Weights: Preventing Theft and Misuse of Frontier Models"
+],
+[
+2976,
+""
+],
+[
+2977,
+"an AI-specific variation on the broader category of Supply Chain Attacks, but executing it may require less"
+],
+[
+2978,
+"expertise on the vulnerability side (given the current lax state of ML infrastructure) and more ML expertise."
+],
+[
+2979,
+"Examples:"
+],
+[
+2980,
+""
+],
+[
+2981,
+"   •  PyTorch’s prerelease Linux packages, PyTorch-nightly, were compromised via a malicious binary on"
+],
+[
+2982,
+"      PyPi.122 The torchtriton dependency in the PyTorch-nightly build was replaced with a malicious pack-"
+],
+[
+2983,
+"      age, leading to the extraction of sensitive data from infected systems."
+],
+[
+2984,
+""
+],
+[
+2985,
+"   •  Google Colab’s Jupyter Notebooks, often used for ML research, were manipulated to execute malicious"
+],
+[
+2986,
+"      code.123 Shared Jupyter Notebooks on Google Colab, containing malicious code, could lead to unau-"
+],
+[
+2987,
+"      thorized Google Drive access and data theft when executed by unsuspecting users."
+],
+[
+2988,
+""
+],
+[
+2989,
+"   •  Several vulnerabilities in the production AI framework Ray—used by many leading AI companies—"
+],
+[
+2990,
+"      allowed attackers to compromise models, gain access to sensitive data, and steal compute for cryptocur-"
+],
+[
+2991,
+"      rency mining.124"
+],
+[
+2992,
+""
+],
+[
+2993,
+"    An additional category of attacker goal is model manipulation: manipulating the behavior or outputs of"
+],
+[
+2994,
+"the model in ways that were not intended by its developers. Although the terminal goal of model integrity"
+],
+[
+2995,
+"is outside the scope of this report, manipulating the execution of an AI model could be used as a step in a"
+],
+[
+2996,
+"broader attempt to steal the weights if the model’s correctness has security implications (e.g., identification of"
+],
+[
+2997,
+"prompt injection attempts, classification of malicious packets on the network)."
+],
+[
+2998,
+""
+]
+]
+},
+{
+"id": "V18",
+"category": "AI-Specific Attack Vectors",
+"name": "Prompt-triggered code execution",
+"first_line": 2999,
+"last_line": 3028,
+"lines": [
+[
+2999,
+"Prompt-Triggered Code Execution"
+],
+[
+3000,
+""
+],
+[
+3001,
+"This consists of bypassing restrictions of a model that is able to execute code by specially crafting prompts"
+],
+[
+3002,
+"to manipulate the model’s behavior (known as prompt injection). In the broader ML context (not specific to"
+],
+[
+3003,
+"LLMs), crafting prompts relates closely to the concept of adversarial examples. Note that some prompt injec-"
+],
+[
+3004,
+"tion attacks may be used to execute code (such as the MathGPT example below); this subset overlaps with"
+],
+[
+3005,
+"code execution attacks. Examples:"
+],
+[
+3006,
+""
+],
+[
+3007,
+"   •  The MathGPT application, which used GPT-3 to convert user queries into Python code, was found to be"
+],
+[
+3008,
+"      vulnerable to prompt injection attacks.125 The attacker manipulated the GPT-3 model to generate code"
+],
+[
+3009,
+"      that led to unauthorized access to the application’s environment variables and the ability to execute non-"
+],
+[
+3010,
+"      terminating code."
+],
+[
+3011,
+""
+],
+[
+3012,
+"   •  The NVIDIA AI Red Team discovered a prompt injection vulnerability in LangChain (a common LLM"
+],
+[
+3013,
+"      framework) that allows code execution.126"
+],
+[
+3014,
+""
+],
+[
+3015,
+"    The final set of attack vectors aim at model derivation: leaking information about the internal workings"
+],
+[
+3016,
+"of the model by using many model queries. This set of attacks most directly provides access to the model"
+],
+[
+3017,
+"weights (or a functional equivalent)."
+],
+[
+3018,
+""
+],
+[
+3019,
+"122 MITRE, “Compromised PyTorch Dependency Chain,” incident date of December 25, 2022b."
+],
+[
+3020,
+"123 MITRE, “Arbitrary Code Execution with Google Colab,” incident date of July 2022a."
+],
+[
+3021,
+"124 Avi Lumelsky, Guy Kaplan, and Gal Ebaz, “ShadowRay: First Known Attack Campaign Targeting AI Workloads Actively"
+],
+[
+3022,
+"Exploited in the Wild,” Oligo, March 26, 2024."
+],
+[
+3023,
+"125 MITRE, “Achieving Code Execution in MathGPT via Prompt Injection,” incident date of January 28, 2023."
+],
+[
+3024,
+"126 Rich Harang, “Securing LLM Systems Against Prompt Injection,” NVIDIA, blog post, August 3, 2023."
+],
+[
+3025,
+""
+],
+[
+3026,
+"                                                                                                54"
+],
+[
+3027,
+"\f                                                                      Detailed List of Attack Vectors"
+],
+[
+3028,
+""
+]
+]
+},
+{
+"id": "V19",
+"category": "AI-Specific Attack Vectors",
+"name": "Model extraction",
+"first_line": 3029,
+"last_line": 3054,
+"lines": [
+[
+3029,
+"Model Extraction"
+],
+[
+3030,
+""
+],
+[
+3031,
+"The answer to each query of the model bears information on the weights that helped produce it. At least in"
+],
+[
+3032,
+"theory (and to some extent, in practice; see below), one could infer the weights from examining enough query"
+],
+[
+3033,
+"responses. In the non-AI examples below, parameter extraction was done even to cryptographic components"
+],
+[
+3034,
+"built especially to prevent this. Current AI architectures were not built to prevent this kind of attack. How-"
+],
+[
+3035,
+"ever, the sheer number of weights can introduce an operational challenge to extracting all the information"
+],
+[
+3036,
+"(and especially doing so without being caught)."
+],
+[
+3037,
+""
+],
+[
+3038,
+"    Experts with whom we spoke varied widely in how plausible they thought such an attack was, ranging"
+],
+[
+3039,
+"from very easy to obviously infeasible. Clearly, more research is needed on this front. Another important"
+],
+[
+3040,
+"question that may have significant implications for the feasibility of such an attack is whether extracting only"
+],
+[
+3041,
+"a portion of the weights will be useful for a malicious attacker. Examples:"
+],
+[
+3042,
+""
+],
+[
+3043,
+"   •  Researchers were able to successfully extract the embedding matrices of various OpenAI models using"
+],
+[
+3044,
+"      typical API access.127"
+],
+[
+3045,
+""
+],
+[
+3046,
+"   •  Microsoft’s open-source Counterfit tool can, among other things, extract weights through interaction"
+],
+[
+3047,
+"      with models (called “model inversion” in the package terminology).128"
+],
+[
+3048,
+""
+],
+[
+3049,
+"   •  Because this field is fairly young and rapidly evolving, it is valuable to glean insights from parameter"
+],
+[
+3050,
+"      extraction in other contexts. COMP-128-1 was the original algorithm used for authentication and key"
+],
+[
+3051,
+"      generation for all mobile communications in the Global System for Mobile Communications (GSM)"
+],
+[
+3052,
+"      standard.129 Despite being designed to avoid this, the key used by this algorithm could be extracted"
+],
+[
+3053,
+"      through repeated applications."
+],
+[
+3054,
+""
+]
+]
+},
+{
+"id": "V20",
+"category": "AI-Specific Attack Vectors",
+"name": "Model distillation",
+"first_line": 3055,
+"last_line": 3083,
+"lines": [
+[
+3055,
+"Model Distillation"
+],
+[
+3056,
+""
+],
+[
+3057,
+"Adversaries can replicate the functionality of a private ML model by making repeated queries to its inference"
+],
+[
+3058,
+"API. This process, known as model distillation, involves using the target model’s inferences to train a new"
+],
+[
+3059,
+"model that mimics the original’s behavior. While similar to extracting model weights, distillation bypasses"
+],
+[
+3060,
+"the complexity of directly accessing numerous weights. This technique is evolving, with novel approaches"
+],
+[
+3061,
+"emerging, such as learning from explanation traces and attacks on major AI chatbots.130 Examples:"
+],
+[
+3062,
+""
+],
+[
+3063,
+"   •  Microsoft’s Counterfit tool enables “functional extraction” by interacting with models to replicate their"
+],
+[
+3064,
+"      behavior, providing a practical example of model distillation.131"
+],
+[
+3065,
+""
+],
+[
+3066,
+"127 Nicholas Carlini, Daniel Paleka, Krishnamurthy Dvijotham, Thomas Steinke, Jonathan Hayase, A. Feder Cooper, Kath-"
+],
+[
+3067,
+"erine Lee, Matthew Jagielski, Milad Nasr, Arthur Conmy, et al., “Stealing Part of a Production Language Model.” arXiv,"
+],
+[
+3068,
+"arXiv:2403.06634, March 11, 2024."
+],
+[
+3069,
+"128 Microsoft Azure (azure), “counterfit,” GitHub, undated."
+],
+[
+3070,
+"129 Billy Brumley, A3/A8 & COMP128, T-79.514 Special Course on Cryptology, Helsinki University of Technology, Novem-"
+],
+[
+3071,
+"ber 11. 2004."
+],
+[
+3072,
+"130 Subhabrata Mukherjee, Arindam Mitra, Ganesh Jawahar, Sahaj Agarwal, Hamid Palangi, and Ahmed Awadallah, “Orca:"
+],
+[
+3073,
+"Progressive Learning from Complex Explanation Traces of GPT-4,” arXiv preprint 2306.02707, June 5, 2023; Will Knight, “A"
+],
+[
+3074,
+"New Attack Impacts Major AI Chatbots—and No One Knows How to Stop It,” Wired, August 1, 2023."
+],
+[
+3075,
+"131 Microsoft Azure (azure), undated."
+],
+[
+3076,
+""
+],
+[
+3077,
+"                                                                                                55"
+],
+[
+3078,
+"\f                                      Securing AI Model Weights: Preventing Theft and Misuse of Frontier Models"
+],
+[
+3079,
+""
+],
+[
+3080,
+"   •  One study demonstrates the feasibility of model extraction attacks.132 These attacks replicate the func-"
+],
+[
+3081,
+"      tionality of ML models with high fidelity using black-box access. The study highlights vulnerabilities in"
+],
+[
+3082,
+"      ML-as-a-service systems, in which confidential models are exposed via public query interfaces."
+],
+[
+3083,
+""
+]
+]
+},
+{
+"id": "V21",
+"category": "Nontrivial Access to Data or Networks",
+"name": "Digital access to air-gapped networks",
+"first_line": 3093,
+"last_line": 3144,
+"lines": [
+[
+3093,
+"Digital Access to Air-Gapped Networks"
+],
+[
+3094,
+""
+],
+[
+3095,
+"Penetrating and exfiltrating information from a system that is not ethernet-connected but that has lots of"
+],
+[
+3096,
+"communications (e.g., via USB sticks) is more challenging than doing so for a fully internet-connected system,"
+],
+[
+3097,
+"but it still has significant precedent. The only unique requirement in this scenario (relative to an internet-"
+],
+[
+3098,
+"connected device) is reaching the computer—either remotely (e.g., running code from an internet-connected"
+],
+[
+3099,
+"device that will infect a USB stick or similar device that interacts with the air-gapped device) or through in-"
+],
+[
+3100,
+"person intervention (see “Physical Access to Systems,” below). Once the computer has been reached, running"
+],
+[
+3101,
+"illegitimate code is broadly similar to doing so on internet-connected devices: Something needs to tell that"
+],
+[
+3102,
+"device to run it. This is usually achieved either by tricking a user into running an executable (a common way"
+],
+[
+3103,
+"of achieving code execution via phishing, for example) or by finding a vulnerability that leads to code execu-"
+],
+[
+3104,
+"tion even without user interaction (as is common in more-advanced remote code execution schemes)."
+],
+[
+3105,
+""
+],
+[
+3106,
+"    More-advanced operations may manipulate insiders into changing network configurations to enable a"
+],
+[
+3107,
+"network link where one did not previously exist. For instance, they could deliberately disrupt a critical orga-"
+],
+[
+3108,
+"nization service, expecting that in its urgent need to address the issue, the organization will bypass certain"
+],
+[
+3109,
+"defenses—for example, connecting debugging devices to a system intended to remain isolated from external"
+],
+[
+3110,
+"networks. They could also use social engineering to achieve this."
+],
+[
+3111,
+""
+],
+[
+3112,
+"    Many Secret and Top Secret classified networks perform automated exfiltration testing (see more details"
+],
+[
+3113,
+"in the description of SL4 in Appendix B) to determine whether their air-gapped networks communicate"
+],
+[
+3114,
+"with the internet. One expert noted that for such networks, unintended communication events occurred"
+],
+[
+3115,
+"about 300 times per year. In addition to the approaches described above, a capable adversary can exploit such"
+],
+[
+3116,
+"unplanned events as well. Examples:"
+],
+[
+3117,
+""
+],
+[
+3118,
+"   •  An ESET report identifies 17 malware frameworks that used USB devices to access air-gapped networks"
+],
+[
+3119,
+"      across 15 years, all suspected to be associated with state actors.133"
+],
+[
+3120,
+""
+],
+[
+3121,
+"   •  ESET’s summary report provides interesting details about malware programs that target air-gapped"
+],
+[
+3122,
+"      networks, including that many operate for many years before being detected, that almost half are auto-"
+],
+[
+3123,
+"      matically executed when the USB is inserted using a software vulnerability, and that almost half enable"
+],
+[
+3124,
+"      command and response (and not just unidirectional exfiltration)."
+],
+[
+3125,
+""
+],
+[
+3126,
+"132 Florian Tramèr, Fan Zhang, Ari Juels, Michael K. Reiter, and Thomas Ristenpart, Stealing Machine Learning Models via"
+],
+[
+3127,
+"Prediction APIs, 25th USENIX Security Symposium, August 10–12, 2016."
+],
+[
+3128,
+"133 Alexis Dorais-Joncas and Facundo Muñoz, Jumping the Air Gap: 15 Years of Nation-State Effort, ESET, December 2021a."
+],
+[
+3129,
+""
+],
+[
+3130,
+"                                                                                                56"
+],
+[
+3131,
+"\f                                                                      Detailed List of Attack Vectors"
+],
+[
+3132,
+""
+],
+[
+3133,
+"   •  An easier task is to communicate across an air gap once malware has already been installed inside an"
+],
+[
+3134,
+"      isolated network (e.g., via physical access, as described in the next category). Examples of this include"
+],
+[
+3135,
+"      the badBIOS malware,134 Ramsay,135 and others.136"
+],
+[
+3136,
+""
+],
+[
+3137,
+"   •  Exfiltration from air-gapped networks typically happens over USB drives; however, there are a number"
+],
+[
+3138,
+"      of known covert channels:"
+],
+[
+3139,
+"      –  The CASPER attack uses the internal speakers inside a computer to transmit information using ultra-"
+],
+[
+3140,
+"         sound frequency modulation.137"
+],
+[
+3141,
+"      –  SATA cables can be used to broadcast information over 6GHz radio.138"
+],
+[
+3142,
+"      –  A memory bus can be used to transmit a Wi-Fi signal over 2.4 GHz.139"
+],
+[
+3143,
+"      –  There are many other examples in Mordechai Guri’s publications and a survey of air-gap attacks.140"
+],
+[
+3144,
+""
+]
+]
+},
+{
+"id": "V22",
+"category": "Nontrivial Access to Data or Networks",
+"name": "Side-channel attacks (including through leaked emanations; i.e., TEMPEST attacks)",
+"first_line": 3145,
+"last_line": 3234,
+"lines": [
+[
+3145,
+"Side-Channel Attacks (Including Through Leaked Emanations; i.e., TEMPEST"
+],
+[
+3146,
+"Attacks)"
+],
+[
+3147,
+""
+],
+[
+3148,
+"Electronic information can often be detected or inferred using various leaking emanations, including"
+],
+[
+3149,
+"conducted electromagnetic emissions (e.g., electricity usage), optical emissions, acoustic sounds, radiated"
+],
+[
+3150,
+"electromagnetic emissions, radio signals, caches (especially across cloud instances), and differential fault"
+],
+[
+3151,
+"analysis. Such attacks (or specific subcategories of them) are known in different circles as side-channel"
+],
+[
+3152,
+"attacks, TEMPEST attacks, Van Eck phreaking, emanation monitoring, or compromising emanations. Leaking"
+],
+[
+3153,
+"the full model weights directly through a side-channel attack is considered by many to be infeasible because"
+],
+[
+3154,
+"of the size of the weights and the low throughput of information exfiltration in side-channel attacks. Even so,"
+],
+[
+3155,
+"side-channel attacks can be used effectively to undermine the security of the model weights in other ways—"
+],
+[
+3156,
+"for example, by exfiltrating a key that enables decrypting model weights or authenticating to receive access"
+],
+[
+3157,
+"to the weights. Examples:"
+],
+[
+3158,
+""
+],
+[
+3159,
+"   •  While U.S. awareness of TEMPEST attacks began during World War 2,141 followed by decades of"
+],
+[
+3160,
+"      research and deployment of TEMPEST defenses and exploitation, they were first discussed in an unclas-"
+],
+[
+3161,
+"      sified paper in 1985.142"
+],
+[
+3162,
+""
+],
+[
+3163,
+"134 Dan Goodin, “Meet ‘badBIOS,’ the Mysterious Mac and PC Malware That Jumps Airgaps,” Ars Technica, October 31, 2013."
+],
+[
+3164,
+"135 Ignacio Sanmillan, “Ramsay: A Cyber-Espionage Toolkit Tailored for Air-Gapped Networks,” We Live Security, May 13,"
+],
+[
+3165,
+"2020."
+],
+[
+3166,
+"136 Mordechai Guri, Gabi Kedma, Assaf Kachlon, and Yuval Elovici, “AirHopper: Bridging the Air-Gap Between Isolated Net-"
+],
+[
+3167,
+"works and Mobile Phones Using Radio Frequencies,” arXiv preprint arXiv:1411.0237, November 2, 2014."
+],
+[
+3168,
+"137 Bill Toulas, “CASPER Attack Steals Data Using Air-Gapped Computer’s Internal Speaker,” Bleeping Computer, March 12,"
+],
+[
+3169,
+"2023."
+],
+[
+3170,
+"138 Physics arXiv Blog, “Hack Forces Air-Gapped Computers to Transmit Their Own Secret Data,” Discover, July 29, 2022."
+],
+[
+3171,
+"139 Tom Spring, “Air-Gap Attack Turns Memory Modules into Wi-Fi Radios,” Threat Post, December 17, 2020."
+],
+[
+3172,
+"140 For Guri’s research, see Mordechai Guri, “Air-Gap Research,” webpage, undated; and Andy Greenberg, “Mind the Gap:"
+],
+[
+3173,
+"This Researcher Steals Data with Noise, Light, and Magnets,” Wired, February 7, 2018a. The survey is described in Jangyong"
+],
+[
+3174,
+"Park, Jaehoon Yoo, Jaehyun Yu, Jiho Lee, and Jae Seung Song, “A Survey on Air-Gap Attacks: Fundamentals, Transport"
+],
+[
+3175,
+"Means, Attack Scenarios and Challenges,” Sensors, Vol. 23, No. 6, 2023."
+],
+[
+3176,
+"141 TEMPEST: A Signal Problem, National Security Agency, September 27, 2007."
+],
+[
+3177,
+"142 Wim van Eck, “Electromagnetic Radiation from Video Display Units: An Eavesdropping Risk?” Computers & Security,"
+],
+[
+3178,
+"Vol. 4, No. 4, December 1985."
+],
+[
+3179,
+""
+],
+[
+3180,
+"                                                                                                57"
+],
+[
+3181,
+"\f                                      Securing AI Model Weights: Preventing Theft and Misuse of Frontier Models"
+],
+[
+3182,
+""
+],
+[
+3183,
+"   •  Among many other examples,143 the CIA analyzed an Egyptian cipher machine for emanations and"
+],
+[
+3184,
+"      then detected them through microphones in an office below the Egyptian embassy."
+],
+[
+3185,
+""
+],
+[
+3186,
+"   •  The book Information Warfare includes examples of TEMPEST attacks in industrial espionage.144"
+],
+[
+3187,
+"   •  The Navy’s 1988 Automated Information Systems Security Guidelines manual notes that “foreign gov-"
+],
+[
+3188,
+""
+],
+[
+3189,
+"      ernments continually engage in attacks against U.S. secure communications and information process-"
+],
+[
+3190,
+"      ing facilities for the sole purpose of exploiting CE [compromising emanations].”145"
+],
+[
+3191,
+"   •  Over time, costs for such attacks have fallen. One example (of many) in a paper by Genken and col-"
+],
+[
+3192,
+"      leagues is the extraction of decryption keys via electrical emanations from outside a room with equip-"
+],
+[
+3193,
+"      ment that costs $3,000.146 Publications by Eran Tromer and Yossi Oren provide many other examples.147"
+],
+[
+3194,
+"   •  Researchers discovered a side-channel vulnerability in a hardware optimization of Apple Silicon CPUs"
+],
+[
+3195,
+"      that allows extraction of secret keys.148"
+],
+[
+3196,
+"   •  A 2023 paper by Harrison, Toreini, and Mehrnezhad shows that (at least in some circumstances) pass-"
+],
+[
+3197,
+"      words can be identified with high probability by listening to keyboard keystrokes through a mobile"
+],
+[
+3198,
+"      phone’s microphone.149 In practice, this means an attacker could steal corporate passwords (or other"
+],
+[
+3199,
+"      information) by successfully running malware on an employee’s personal phone. The referenced paper"
+],
+[
+3200,
+"      is the most recent high-profile one (at time of writing in mid-2024), but there are thousands of such"
+],
+[
+3201,
+"      papers published in the literature."
+],
+[
+3202,
+"   •  AI accelerators such as GPUs are relatively nascent and, as a consequence, are more vulnerable. They"
+],
+[
+3203,
+"      may leak weight information (or cryptographic information undermining the security of the weights)"
+],
+[
+3204,
+"      by side-channel means, such as temperature, sound, power consumption, and resource sharing. It has"
+],
+[
+3205,
+"      been shown that in current multi-GPU150 and multi-application systems,151 information can be leaked"
+],
+[
+3206,
+"      between different components of the system."
+],
+[
+3207,
+"   •  Side-channel attacks against AI models are still nascent as well. In the future, one might expect to see"
+],
+[
+3208,
+"      more specialized and advanced attacks, similar to those used to recover RSA private keys.152"
+],
+[
+3209,
+"   •  Ross Anderson’s Security Engineering has a wealth of additional real-world examples of side-channel"
+],
+[
+3210,
+"      attacks.153"
+],
+[
+3211,
+""
+],
+[
+3212,
+"143 David Easter, “The Impact of ‘Tempest’ on Anglo-American Communications Security and Intelligence, 1943–1970,”"
+],
+[
+3213,
+"Intelligence and National Security, Vol. 36, No. 1, 2021."
+],
+[
+3214,
+"144 Winn Schwartau, Information Warfare, 2nd ed., Thunder’s Mouth Press, 1996."
+],
+[
+3215,
+"145 U.S. Navy, “Emanations Security,” in Automated Information Systems Security Guidelines, 1988; archived March 30, 2008."
+],
+[
+3216,
+"146 Daniel Genkin, Lev Pachmanov, and Itamar Pipman, “ECDH Key-Extraction via Low-Bandwidth Electromagnetic Attacks"
+],
+[
+3217,
+"on PCs,” RSA Conference Cryptographers’ Track (CT-RSA) 2016, LNCS 9610, Springer, 2016."
+],
+[
+3218,
+"147 Eran Tromer, “LEISec: Laboratory for Experimental Information Security,” webpage, undated; Yossi Oren, “Oren Lab—"
+],
+[
+3219,
+"Implementation Security and Side-Channel Attacks: Publications,” webpage, undated."
+],
+[
+3220,
+"148 GoFetch, homepage, undated."
+],
+[
+3221,
+"149 Joshua Harrison, Ehsan Toreini, and Maryam Mehrnezhad, “A Practical Deep Learning-Based Acoustic Side Channel"
+],
+[
+3222,
+"Attack on Keyboards,” arXiv preprint 2308.01074, August 2, 2023."
+],
+[
+3223,
+"150 Sankha Baran Dutta, Hoda Naghibijouybari, Arjun Gupta, Nael Abu-Ghazaleh, Andres Marquez, and Kevin Barker, “Spy"
+],
+[
+3224,
+"in the GPU-Box: Covert and Side Channel Attacks on Multi-GPU Systems,” Proceedings of the 50th Annual International Sym-"
+],
+[
+3225,
+"posium on Computer Architecture, 2023."
+],
+[
+3226,
+"151 H. Naghibijouybari, A. Neupane, Z. Qian, and N. Abu-Ghazaleh, “Side Channel Attacks on GPUs,” IEEE Transactions on"
+],
+[
+3227,
+"Dependable and Secure Computing, Vol. 18, No. 4, July–August 2021."
+],
+[
+3228,
+"152 Daniel Genkin, Adi Shamir, and Eran Tromer, “RSA Key Extraction via Low-Bandwidth Acoustic Cryptanalysis,” CRYPTO"
+],
+[
+3229,
+"2014, part I, LNCS 8616, Springer, 2014."
+],
+[
+3230,
+"153 Ross Anderson, Security Engineering: A Guide to Building Dependable Distributed Systems, 3rd ed., Wiley, 2020."
+],
+[
+3231,
+""
+],
+[
+3232,
+"                                                                                                58"
+],
+[
+3233,
+"\f                                                                      Detailed List of Attack Vectors"
+],
+[
+3234,
+""
+]
+]
+},
+{
+"id": "V23",
+"category": "Nontrivial Access to Data or Networks",
+"name": "Eavesdropping and wiretaps",
+"first_line": 3235,
+"last_line": 3251,
+"lines": [
+[
+3235,
+"Eavesdropping and Wiretaps"
+],
+[
+3236,
+""
+],
+[
+3237,
+"An attacker can take other actions to collect sensitive information in a continuous manner, including sending"
+],
+[
+3238,
+"individuals to physically listen to conversations (with or without the assistance of specialized devices); plant-"
+],
+[
+3239,
+"ing microphones, cameras, or other automated devices; tapping wires (phone lines, ethernet cables, inter-"
+],
+[
+3240,
+"net backbone, etc.) to covertly access communicated data; and other approaches. Like many of the attacks"
+],
+[
+3241,
+"described in this report, this attack vector could comprise the full attack (e.g., capturing the model weights"
+],
+[
+3242,
+"in transit) or be one component in a broader effort (a tool to extract information to be used for extortion,"
+],
+[
+3243,
+"passwords, or keys to breach defense systems, etc.). Examples:"
+],
+[
+3244,
+""
+],
+[
+3245,
+"   •  Eavesdropping can be greatly enhanced using some more-advanced techniques, such as laser micro-"
+],
+[
+3246,
+"      phones used to listen to conversations as far as 1,600 feet away by the Soviet Union as early as 1947.154"
+],
+[
+3247,
+"      Today, a rudimentary laser microphone can be built with materials costing a few dollars.155"
+],
+[
+3248,
+""
+],
+[
+3249,
+"   •  A recent vulnerability in a Zoom feature exemplifies a purely digital form of eavesdropping, while also"
+],
+[
+3250,
+"      illustrating how one attack can quickly facilitate another (also enabling remote code execution).156"
+],
+[
+3251,
+""
+]
+]
+},
+{
+"id": "V24",
+"category": "Unauthorized Physical Access to Systems",
+"name": "Direct physical access to sensitive systems",
+"first_line": 3294,
+"last_line": 3313,
+"lines": [
+[
+3294,
+"Direct Physical Access to Sensitive Systems"
+],
+[
+3295,
+""
+],
+[
+3296,
+"If no exceptional security practices are in place, an attacker can often directly access physical servers (or"
+],
+[
+3297,
+"other devices). This may involve social engineering (“I was just in there but forgot my . . .”), breaking in (with"
+],
+[
+3298,
+"a spectrum of possible levels of sophistication), impersonating those with legitimate justification to enter"
+],
+[
+3299,
+"(e.g., employee, client), and other creative means. It may involve achieving authorized access even without"
+],
+[
+3300,
+"impersonation—maintenance, cleaning services, support, etc. Note that the maintenance or services do not"
+],
+[
+3301,
+"need to be related to the sensitive system; any service that has access to a room with sensitive information or"
+],
+[
+3302,
+"a device that can access sensitive information will suffice."
+],
+[
+3303,
+""
+],
+[
+3304,
+"    Another common point of access is waste disposal. Electronic storage devices (or other materials contain-"
+],
+[
+3305,
+"ing sensitive materials) that are thrown away without being wiped, shredded, or otherwise destroyed give an"
+],
+[
+3306,
+"attacker an easy and low-risk opportunity. Examples:"
+],
+[
+3307,
+""
+],
+[
+3308,
+"   •  In 2019, Yahoo News reported that, as part of the Stuxnet operation, a mechanic allegedly plugged a USB"
+],
+[
+3309,
+"      device either directly into the control systems or into the device of an engineer.160"
+],
+[
+3310,
+""
+],
+[
+3311,
+"   •  Attackers posing as overnight janitors installed keyloggers on computers at Sumitomo Mitsui Bank in"
+],
+[
+3312,
+"      London in an attempt to steal hundreds of millions of pounds.161"
+],
+[
+3313,
+""
+]
+]
+},
+{
+"id": "V25",
+"category": "Unauthorized Physical Access to Systems",
+"name": "Malicious placement of portable devices",
+"first_line": 3314,
+"last_line": 3349,
+"lines": [
+[
+3314,
+"Malicious Placement of Portable Devices"
+],
+[
+3315,
+""
+],
+[
+3316,
+"A common and easy-to-execute strategy is to leave devices (most commonly USB flash drives, but also hard"
+],
+[
+3317,
+"drives, computer peripherals, and other devices) laying around the target facility (in the office, in the parking"
+],
+[
+3318,
+"lot, in the elevator). These devices could be marked in some way to give them credibility (the logo of the orga-"
+],
+[
+3319,
+"nization, the name of an employee, some other label implying that it is related to the organization), though"
+],
+[
+3320,
+"they need not be marked. It is very common for people to find these devices and plug them into a computer as"
+],
+[
+3321,
+"a way of understanding whether they have something important on them or what should be done with them."
+],
+[
+3322,
+""
+],
+[
+3323,
+"    Although awareness of the risks of plugging in an untrusted USB device is slowly increasing, so are the"
+],
+[
+3324,
+"capabilities of attackers. We already noted USB cables with hidden chips that provide advanced access, and"
+],
+[
+3325,
+"very few people are careful about which USB cable they use.162"
+],
+[
+3326,
+""
+],
+[
+3327,
+"    This attack vector is fairly easy, and it is likely to work unless there is a clear policy of not plugging in"
+],
+[
+3328,
+"untrusted devices, or (more reliably) devices in the system are configured to either not communicate with"
+],
+[
+3329,
+"(non-approved) external devices or to report when this happens. Examples:"
+],
+[
+3330,
+""
+],
+[
+3331,
+"   •  There are several examples of USB sticks or similar devices infecting U.S. nuclear power plants.163"
+],
+[
+3332,
+""
+],
+[
+3333,
+"159 Privacy Rights Clearinghouse, undated."
+],
+[
+3334,
+"160 Kim Zetter and Huib Modderkolk, “Revealed: How a Secret Dutch Mole Aided the U.S.-Israeli Stuxnet Cyberattack on"
+],
+[
+3335,
+"Iran,” Yahoo News, September 2, 2019."
+],
+[
+3336,
+"161 Peter Warren and Michael Streeter, “Mission Impossible at the Sumitomo Bank,” The Register, April 13, 2005."
+],
+[
+3337,
+"162 Hak5, undated-a."
+],
+[
+3338,
+"163 See Section 3.4, “Malware Attacks to US Nuclear Power Plants,” in Bıçakcı, 2015."
+],
+[
+3339,
+""
+],
+[
+3340,
+"                                                                                                60"
+],
+[
+3341,
+"\f                                                                      Detailed List of Attack Vectors"
+],
+[
+3342,
+""
+],
+[
+3343,
+"   •  Agent.btz, the malware that infected the U.S. Department of Defense in 2008 and led to the creation of"
+],
+[
+3344,
+"      U.S. Cyber Command, came from a USB device that was found in a parking lot on a base in the Middle"
+],
+[
+3345,
+"      East.164"
+],
+[
+3346,
+""
+],
+[
+3347,
+"   •  There are reported cases of “evil twin” attacks, in which an attacker accesses a victim’s device via a"
+],
+[
+3348,
+"      fraudulent Wi-Fi network.165"
+],
+[
+3349,
+""
+]
+]
+},
+{
+"id": "V26",
+"category": "Unauthorized Physical Access to Systems",
+"name": "Physical access to devices in other locations",
+"first_line": 3350,
+"last_line": 3375,
+"lines": [
+[
+3350,
+"Physical Access to Devices in Other Locations"
+],
+[
+3351,
+""
+],
+[
+3352,
+"If the premises are well secured, attackers could try to access organization devices in other locations. They"
+],
+[
+3353,
+"may break into an employee’s home, steal a laptop or connect something to it in a public space, ask an"
+],
+[
+3354,
+"employee to make an urgent call from their mobile device and install something on it, etc."
+],
+[
+3355,
+""
+],
+[
+3356,
+"    There are also more “advanced” ways of getting access to people’s devices, even if they do not leave them"
+],
+[
+3357,
+"unattended in public spaces. States often access people’s devices at the airport (often under the guise of a"
+],
+[
+3358,
+"security inspection), and capable actors more broadly (including states) will have the infrastructure in place"
+],
+[
+3359,
+"to access people’s devices when left in hotel rooms."
+],
+[
+3360,
+""
+],
+[
+3361,
+"    An even more sophisticated option is receiving permission to enter sensitive premises (including employee"
+],
+[
+3362,
+"homes) under false pretenses, including work relationships (such as cleaners, plumbers, etc., who are let into"
+],
+[
+3363,
+"the house) or other relationships (guests, one-night stands, etc.). It is worth noting that drive encryption is"
+],
+[
+3364,
+"useful in this context; however, even encrypted, locked, and sometimes turned-off devices might be vulner-"
+],
+[
+3365,
+"able, depending on circumstances. Ways to overcome drive encryption include installing cameras in the"
+],
+[
+3366,
+"hotel room or home to collect a password and using that to decrypt a copied encrypted hard drive, or copying"
+],
+[
+3367,
+"(usually unencrypted) RAM memory. Examples:"
+],
+[
+3368,
+""
+],
+[
+3369,
+"   •  Sidd Bikkannavar, a U.S. employee of NASA’s Jet Propulsion Laboratory, was detained and pressured"
+],
+[
+3370,
+"      into allowing his NASA-issued phone to be searched by the U.S. Customs and Border Patrol after return-"
+],
+[
+3371,
+"      ing from a trip to Chile.166"
+],
+[
+3372,
+""
+],
+[
+3373,
+"   •  News outlets reported that the contents of former Secretary of Commerce Carlos Gutierrez’s laptop were"
+],
+[
+3374,
+"      believed to be copied during a state trip to China in late 2007.167"
+],
+[
+3375,
+""
+]
+]
+},
+{
+"id": "V27",
+"category": "Unauthorized Physical Access to Systems",
+"name": "Evasion of physical access control systems",
+"first_line": 3376,
+"last_line": 3408,
+"lines": [
+[
+3376,
+"Evasion of Physical Access Control Systems"
+],
+[
+3377,
+""
+],
+[
+3378,
+"Many physical security systems critically rely on digital systems (e.g., cameras, alert systems, digital locks). If"
+],
+[
+3379,
+"necessary, these can be compromised or disabled through other means, including finding security vulnera-"
+],
+[
+3380,
+"bilities. This vector partially overlaps with Running Unauthorized Code: It is a similar activity, only directed"
+],
+[
+3381,
+"toward a specific category of systems. Examples:"
+],
+[
+3382,
+""
+],
+[
+3383,
+"   •  Researchers from cybersecurity firm F-Secure were able to exploit a flaw in digital lock company Assa"
+],
+[
+3384,
+"      Abloy’s Vision system to create copies of hotel master keys.168"
+],
+[
+3385,
+""
+],
+[
+3386,
+"164 Alexander Gostev, “Agent.btz: A Source of Inspiration?” Kaspersky SecureList, March 12, 2014."
+],
+[
+3387,
+"165 Kaspersky, “Evil Twin Attacks and How to Prevent Them,” webpage, undated-a."
+],
+[
+3388,
+"166 Loren Grush, “A US-Born NASA Scientist Was Detained at the Border Until He Unlocked His Phone,” The Verge, Febru-"
+],
+[
+3389,
+"ary 12, 2017."
+],
+[
+3390,
+"167 “Did Chinese Hack Cabinet Secretary’s Laptop?” NBC News, May 29, 2008."
+],
+[
+3391,
+"168 Jenny Southan, “A Faked Master Key Gives Hackers Access to Millions of Hotel Rooms,” Wired, April 25, 2018."
+],
+[
+3392,
+""
+],
+[
+3393,
+"                                                                                                61"
+],
+[
+3394,
+"\f                                      Securing AI Model Weights: Preventing Theft and Misuse of Frontier Models"
+],
+[
+3395,
+""
+],
+[
+3396,
+"   •  A vulnerability in Onity hotel locks, revealed at Black Hat, allowed an attacker to break into dozens"
+],
+[
+3397,
+"      of hotel rooms using a homemade device. Although the fix required installing new hardware in every"
+],
+[
+3398,
+"      affected lock, Onity refused to pay for replacement circuit boards for months after the reveal; many"
+],
+[
+3399,
+"      hotel locks may still be vulnerable.169"
+],
+[
+3400,
+""
+],
+[
+3401,
+"   •  Security researchers used vulnerabilities in hotel keycards using older radio frequency identification"
+],
+[
+3402,
+"      (RFID) technology to forge the keycards, demonstrating that millions of hotel rooms are vulnerable.170"
+],
+[
+3403,
+""
+],
+[
+3404,
+"   •  A group of “hacktivists” gained access to hundreds of thousands of Verkada security cameras, giving"
+],
+[
+3405,
+"      them access to live feeds, video archives, and in some cases internal network access to the affected com-"
+],
+[
+3406,
+"      panies. Although it was not done in this instance, such access could also be used to understand security"
+],
+[
+3407,
+"      camera blind spots or even disable security cameras during a break in.171"
+],
+[
+3408,
+""
+]
+]
+},
+{
+"id": "V28",
+"category": "Unauthorized Physical Access to Systems",
+"name": "Penetration of physical hardware security",
+"first_line": 3409,
+"last_line": 3449,
+"lines": [
+[
+3409,
+"Penetration of Physical Hardware Security"
+],
+[
+3410,
+""
+],
+[
+3411,
+"In high-security contexts, some devices will have physical hardware protections (e.g., HSMs, smartcards,"
+],
+[
+3412,
+"and other secure cryptoprocessors—see more details in Appendix B). In these cases, in addition to physically"
+],
+[
+3413,
+"reaching the device, an attacker would need to overcome physical hurdles to access information on it. This is"
+],
+[
+3414,
+"difficult but possible. Capable actors have a large toolset for gaining access, including drilling, electromag-"
+],
+[
+3415,
+"netic probing, acid dissolvent, unusual clock signals, freezing, and timing/power attacks. It is an unfortunate"
+],
+[
+3416,
+"(and not very well-known) characteristic of digital hardware (including specialized security hardware) that it"
+],
+[
+3417,
+"will do many unexpected things when fuzzed effectively."
+],
+[
+3418,
+""
+],
+[
+3419,
+"    This type of attack can be challenging, and probably only large organizations that perform physical"
+],
+[
+3420,
+"attacks at scale develop the capacity and expertise to do this. However, it is not beyond the capabilities of"
+],
+[
+3421,
+"skilled state actors. Examples:"
+],
+[
+3422,
+""
+],
+[
+3423,
+"   •  Cold boot attacks, in which data remnants stored in RAM (like encryption keys) can be extracted"
+],
+[
+3424,
+"      by freezing the physical RAM with liquid nitrogen and then rebooting the computer using specially"
+],
+[
+3425,
+"      designed software172"
+],
+[
+3426,
+""
+],
+[
+3427,
+"   •  Integrated circuit (IC) decapsulating, in which an attacker physically removes the IC cover, allowing the"
+],
+[
+3428,
+"      chip to be reverse engineered or code to be copied173"
+],
+[
+3429,
+""
+],
+[
+3430,
+"   •  Clock glitching and crowbar glitching, attacks that disrupt the device clock and voltage, respectively,"
+],
+[
+3431,
+"      lead to erroneous behavior, such as skipped instructions.174"
+],
+[
+3432,
+""
+],
+[
+3433,
+"   •  Laser fault injection is a method that fires a laser at a transistor during its operation, disrupting its"
+],
+[
+3434,
+"      behavior and potentially allowing access to restricted files.175"
+],
+[
+3435,
+""
+],
+[
+3436,
+"169 Andy Greenberg and Lisk Feng, “The Hotel Room Hacker,” Wired, August 2017."
+],
+[
+3437,
+"170 Unsaflok, homepage, undated."
+],
+[
+3438,
+"171 Chaim Gartenberg, “Security Startup Verkada Hack Exposes 150,000 Security Cameras in Tesla Factories, Jails, and"
+],
+[
+3439,
+"More,” The Verge, March 9, 2021."
+],
+[
+3440,
+"172 J. Alex Halderman, Seth D. Schoen, Nadia Heninger, William Clarkson, William Paul, Joseph A. Calandrino, Ariel J. Feld-"
+],
+[
+3441,
+"man, Jacob Appelbaum, and Edward W. Felten, Lest We Remember: Cold Boot Attacks on Encryption Keys, Princeton Univer-"
+],
+[
+3442,
+"sity Center for Information Technology Policy, 2008."
+],
+[
+3443,
+"173 Kyle Orland, “MAME Devs Are Cracking Open Arcade Chips to Get Around DRM,” Ars Technica, July 25, 2017."
+],
+[
+3444,
+"174 NewAE Technology, “Glitching,” webpage, undated."
+],
+[
+3445,
+"175 Ledger Academy, “Episode 3—Laser Fault Attacks,” webpage, updated June 4, 2023."
+],
+[
+3446,
+""
+],
+[
+3447,
+"                                                                                                62"
+],
+[
+3448,
+"\f                                                                      Detailed List of Attack Vectors"
+],
+[
+3449,
+""
+]
+]
+},
+{
+"id": "V29",
+"category": "Unauthorized Physical Access to Systems",
+"name": "Armed break-in",
+"first_line": 3450,
+"last_line": 3464,
+"lines": [
+[
+3450,
+"Armed Break-In"
+],
+[
+3451,
+""
+],
+[
+3452,
+"This vector is a variation on direct physical access, but with much more capable agents who are both better"
+],
+[
+3453,
+"trained in gaining access and have a broader toolset at their disposal—including drugging security personnel"
+],
+[
+3454,
+"and using violence if necessary. It may (aim to) be a covert operation or not. This approach is significantly"
+],
+[
+3455,
+"more costly than the simple direct physical access option."
+],
+[
+3456,
+""
+],
+[
+3457,
+"    It is also a significantly higher risk: The malicious organization directing the operation will not want the"
+],
+[
+3458,
+"agents on the ground to be arrested, so things can escalate much more quickly. In addition, if the attack is"
+],
+[
+3459,
+"detected, it is easier to trace it to its source: The people on the ground who carry out the attack require signifi-"
+],
+[
+3460,
+"cant training and resources, so they are often more clearly connected to the adversary. Example:"
+],
+[
+3461,
+""
+],
+[
+3462,
+"   •  Attackers broke into a data facility in Chicago, incapacitated the guard, and stole thousands of dollars in"
+],
+[
+3463,
+"      server equipment. This was the fourth time the facility was broken into in two years.176"
+],
+[
+3464,
+""
+]
+]
+},
+{
+"id": "V30",
+"category": "Unauthorized Physical Access to Systems",
+"name": "Military takeover",
+"first_line": 3465,
+"last_line": 3480,
+"lines": [
+[
+3465,
+"Military Takeover"
+],
+[
+3466,
+""
+],
+[
+3467,
+"At the extreme end of physical attacks, an attacker might use military force to take over a facility. While this"
+],
+[
+3468,
+"option has costs (see below), it enables a wide range of effective tools, including overcoming physical barriers"
+],
+[
+3469,
+"much more easily or the ability to execute much more complex operations within the facility."
+],
+[
+3470,
+""
+],
+[
+3471,
+"    This option is available only to state actors and exceptionally large criminal organizations. But for such"
+],
+[
+3472,
+"organizations, it is not too difficult, and they have people trained to attack much more challenging targets."
+],
+[
+3473,
+"However, this option entails enormous cost and will likely provoke significant retaliation. Examples:"
+],
+[
+3474,
+""
+],
+[
+3475,
+"   •  On the day of the 2021 Myanmar coup, the military directed armed soldiers to break into data centers"
+],
+[
+3476,
+"      nationwide.177 Employees who resisted were held at gunpoint."
+],
+[
+3477,
+""
+],
+[
+3478,
+"   •  If specific frontier models gain strategic national security importance, one could start seeing foreign"
+],
+[
+3479,
+"      military attacks on them as well, as has already occurred with a nuclear power plant in Ukraine.178"
+],
+[
+3480,
+""
+]
+]
+},
+{
+"id": "V31",
+"category": "Supply Chain Attacks",
+"name": "Services and equipment the organization uses",
+"first_line": 3507,
+"last_line": 3572,
+"lines": [
+[
+3507,
+"Services and Equipment the Organization Uses"
+],
+[
+3508,
+""
+],
+[
+3509,
+"This includes computers, paraphernalia, GPUs and ML-specific hardware, electric wiring in the walls, USB"
+],
+[
+3510,
+"devices that might be connected, security keys, printers and office equipment, chip-embedded code (e.g.,"
+],
+[
+3511,
+"Intel’s AMT vulnerability, Silent Bob Is Silent),179 operating systems, code repositories, Continuous Integra-"
+],
+[
+3512,
+"tion and Continuous Deployment infrastructure, compiled artifact repositories, developer sandboxes, and"
+],
+[
+3513,
+"staging systems, monitoring and instrumentation, and other proximate systems that are directly involved"
+],
+[
+3514,
+"in building and maintaining research or deployed production models, ML infrastructure, documentation"
+],
+[
+3515,
+"software, chat software, workspace software (e.g., Slack), video conference software, and generally installed"
+],
+[
+3516,
+"apps (browsers, note apps, etc.). Unless very aggressive policies are put in place, the attack surface remains"
+],
+[
+3517,
+"immense. Examples:"
+],
+[
+3518,
+""
+],
+[
+3519,
+"   •  Operation Rubicon, in which the CIA and German intelligence covertly purchased Swiss cypher"
+],
+[
+3520,
+"      machine manufacturer CryptoAG, giving them access to classified information from dozens of coun-"
+],
+[
+3521,
+"      tries over many decades180"
+],
+[
+3522,
+""
+],
+[
+3523,
+"   •  The SolarWinds hack, which effected a wide-ranging supply chain attack that, in turn, affected compa-"
+],
+[
+3524,
+"      nies including Microsoft, Intel, and Cisco—themselves companies that many AI organizations rely on"
+],
+[
+3525,
+"      as suppliers of key hardware and software across many of their operations.181 It also affected many U.S."
+],
+[
+3526,
+"      government departments, including the Pentagon and CISA, highlighting the potential effectiveness of"
+],
+[
+3527,
+"      a supply chain attack even against organizations that prioritize security."
+],
+[
+3528,
+""
+],
+[
+3529,
+"   •  The Target breach that exposed the financial information of 110 million customers used the chain’s"
+],
+[
+3530,
+"      HVAC system to penetrate the network.182 Reportedly many HVAC systems have such vulnerabilities,"
+],
+[
+3531,
+"      and experts in the national security community advise that low-tech infrastructure (beyond HVACs"
+],
+[
+3532,
+"      specifically) is rife with such vulnerabilities.183"
+],
+[
+3533,
+""
+],
+[
+3534,
+"   •  China’s supply chain attacks on computer hardware allegedly provide access to the servers of top U.S."
+],
+[
+3535,
+"      companies and government suppliers.184"
+],
+[
+3536,
+""
+],
+[
+3537,
+"   •  Hundreds of malwares by multiple attackers used code-signing keys stolen from Microsoft to attack"
+],
+[
+3538,
+"      Windows computers directly or attack software suppliers as part of advanced supply chain attacks in"
+],
+[
+3539,
+"      recent years.185"
+],
+[
+3540,
+""
+],
+[
+3541,
+"179 Dan Goodin, “Intel Patches Remote Hijacking Vulnerability That Lurked in Chips for 7 Years,” Ars Technica, May 1, 2017."
+],
+[
+3542,
+"180 Melina Dobson, Jason Dymydiuk, and Sarah Mainwaring, “Operation Rubicon: The Most Successful Intelligence Heist of"
+],
+[
+3543,
+"the 20th Century,” Warwick Knowledge Center, undated."
+],
+[
+3544,
+"181 Dina Temple-Raston, “A ‘Worst Nightmare’ Cyberattack: The Untold Story of the SolarWinds Hack,” All Things Consid-"
+],
+[
+3545,
+"ered, NPR, April 16, 2021."
+],
+[
+3546,
+"182 “Top 7 Cybersecurity Threats: #3 Supply Chain Attacks,” MxD, October 11, 2022."
+],
+[
+3547,
+"183 Jaikumar Vijayan, “Target Attack Shows Danger of Remotely Accessible HVAC Systems,” Computer World, February 7,"
+],
+[
+3548,
+"2014."
+],
+[
+3549,
+"184 Micah Lee and Henrik Moltke, “Everybody Does It: The Messy Truth About Infiltrating Computer Supply Chains,” The"
+],
+[
+3550,
+"Intercept, January 24, 2019."
+],
+[
+3551,
+"185 Goodin, 2023d."
+],
+[
+3552,
+""
+],
+[
+3553,
+"                                                                                                64"
+],
+[
+3554,
+"\f                                                                      Detailed List of Attack Vectors"
+],
+[
+3555,
+""
+],
+[
+3556,
+"   •  Millions of servers inside data centers imperiled by firmware vulnerabilities were revealed in a breach"
+],
+[
+3557,
+"      of hardware maker Gigabyte186"
+],
+[
+3558,
+""
+],
+[
+3559,
+"   •  The ChaosDB attacks on the Microsoft cloud platform, Azure, allowed the remote takeover of client"
+],
+[
+3560,
+"      accounts.187"
+],
+[
+3561,
+""
+],
+[
+3562,
+"   •  In the recent Storm-0558 attack on Outlook, attackers got hold of a cryptographic key that allowed"
+],
+[
+3563,
+"      them to create fake authentication tokens, which they used to access the accounts of dozens of organi-"
+],
+[
+3564,
+"      zations.188"
+],
+[
+3565,
+""
+],
+[
+3566,
+"   •  The 2022 Okta breach (one of several) enabled the Lapsus$ group to access 366 companies through the"
+],
+[
+3567,
+"      identity and access management provider.189 The breach of Okta itself was through a third-party vendor"
+],
+[
+3568,
+"      with access to its systems."
+],
+[
+3569,
+""
+],
+[
+3570,
+"   •  Alleged efforts by China to utilize Huawei, ZTE, and other companies to infiltrate or disrupt critical"
+],
+[
+3571,
+"      U.S. operations.190"
+],
+[
+3572,
+""
+]
+]
+},
+{
+"id": "V32",
+"category": "Supply Chain Attacks",
+"name": "Code and infrastructure incorporated into the codebase",
+"first_line": 3573,
+"last_line": 3621,
+"lines": [
+[
+3573,
+"Code and Infrastructure Incorporated into the Codebase"
+],
+[
+3574,
+""
+],
+[
+3575,
+"Some code and infrastructure are not developed by the organization; they are developed by third parties and"
+],
+[
+3576,
+"then incorporated into the organization’s codebase. These third-party components include code packages,"
+],
+[
+3577,
+"libraries, images, tooling, development infrastructure, and more."
+],
+[
+3578,
+""
+],
+[
+3579,
+"    Given the enormous reliance of the modern software world on open-source infrastructure, third-party"
+],
+[
+3580,
+"code comprises a very significant portion (and often the majority) of most organizations’ code. Examples:"
+],
+[
+3581,
+""
+],
+[
+3582,
+"   •  According to Synopsys’s Open Source Security and Risk Analysis report,191 48 percent of open-source"
+],
+[
+3583,
+"      codebases include at least one known high-risk vulnerability."
+],
+[
+3584,
+""
+],
+[
+3585,
+"   •  In 2024, it was discovered that a common Linux SSH utility included a malicious backdoor, unknow-"
+],
+[
+3586,
+"      ingly incorporated by an open-source project maintainer.192"
+],
+[
+3587,
+""
+],
+[
+3588,
+"   •  Package managers are frequent targets of malicious packages. In 2022, a malicious package was discov-"
+],
+[
+3589,
+"      ered within PyPi that swapped the user’s cryptocurrency wallet address with the attacker’s address if"
+],
+[
+3590,
+"      the former was ever copied onto the clipboard.193 In 2024, PyPi suspended account and project creation"
+],
+[
+3591,
+"      briefly after being inundated with mass uploading of malicious packages using typosquatting.194"
+],
+[
+3592,
+""
+],
+[
+3593,
+"186 Dan Goodin, “Firmware Vulnerabilities in Millions of Computers Could Give Hackers Superuser Status,” Ars Technica,"
+],
+[
+3594,
+"July 20, 2023c."
+],
+[
+3595,
+"187 Wiz, “ChaosDB,” webpage, undated."
+],
+[
+3596,
+"188 Andy Greenberg, “How a Cloud Flaw Gave Chinese Spies a Key to Microsoft’s Kingdom,” Wired, July 12, 2023."
+],
+[
+3597,
+"189 Zack Whittaker, “Okta Says Hundreds of Companies Impacted by Security Breach,” TechCrunch, March 23, 2022."
+],
+[
+3598,
+"190 Katie Bo Lillis, “CNN Exclusive: FBI Investigation Determined Chinese-Made Huawei Equipment Could Disrupt US"
+],
+[
+3599,
+"Nuclear Arsenal Communications,” CNN, July 25, 2022."
+],
+[
+3600,
+"191 Synopsys, “[2023] Open Source Security and Risk Analysis Report,” webpage, undated."
+],
+[
+3601,
+"192 Andres Freund, “Backdoor in Upstream xz/liblzma Leading to SSH Server Compromise,” memorandum to OSS Security,"
+],
+[
+3602,
+"March 29, 2024."
+],
+[
+3603,
+"193 Dan Goodin, “Latest Attack on PyPI Users Shows Crooks Are Only Getting Better,” Ars Technica, February 14, 2023b."
+],
+[
+3604,
+"194 Yehuda Gelb, Jossef Harush Kadouri, and Tzachi Zornshtain, “PyPi Is Under Attack: Project Creation and User Registra-"
+],
+[
+3605,
+"tion Suspended,” Checkmarx, blog post, March 28, 2024."
+],
+[
+3606,
+""
+],
+[
+3607,
+"                                                                                                65"
+],
+[
+3608,
+"\f                                      Securing AI Model Weights: Preventing Theft and Misuse of Frontier Models"
+],
+[
+3609,
+""
+],
+[
+3610,
+"   •  In 2018, malicious code that harvested Bitcoins and wallet keys was added as a dependency of the widely"
+],
+[
+3611,
+"      used event-streams package of NPM and was not discovered for nearly two months, resulting in it being"
+],
+[
+3612,
+"      included in 8 million downloads.195"
+],
+[
+3613,
+""
+],
+[
+3614,
+"   •  A flaw in Atlassian’s Jira software allowed attackers to access unused signup tokens, giving them access"
+],
+[
+3615,
+"      to Jira Service Management instances.196"
+],
+[
+3616,
+""
+],
+[
+3617,
+"   •  The Log4Shell vulnerability existed in the ubiquitous Java logging framework Log4J for close to a decade"
+],
+[
+3618,
+"      and was exploited by cybercriminals before it was disclosed.197 The vulnerability also remained exploit-"
+],
+[
+3619,
+"      able across many systems long after it was patched, and to this day, 11 percent of Java codebases remain"
+],
+[
+3620,
+"      vulnerable to it.198"
+],
+[
+3621,
+""
+]
+]
+},
+{
+"id": "V33",
+"category": "Supply Chain Attacks",
+"name": "Vendors with access to information",
+"first_line": 3622,
+"last_line": 3637,
+"lines": [
+[
+3622,
+"Vendors with Access to Information"
+],
+[
+3623,
+""
+],
+[
+3624,
+"A separate attack vector is vendors who have access to sensitive data or systems; if the vendors are compro-"
+],
+[
+3625,
+"mised (even on a completely separate network), an organization’s data can be compromised. This includes"
+],
+[
+3626,
+"vendors with consistent and ubiquitous access to the organization’s data (e.g., GitHub, security tools that have"
+],
+[
+3627,
+"access to the code), as well as vendors used for specific use cases (e.g., IBM experts who help to configure"
+],
+[
+3628,
+"servers, FinOps experts who automatically manage cloud spending on the organization’s behalf, a security-"
+],
+[
+3629,
+"managed service provider who helps to handle ongoing data loss prevention alerts). Examples:"
+],
+[
+3630,
+""
+],
+[
+3631,
+"   •  Yahoo News reported that the Stuxnet attack involved setting up multiple front companies just to get a"
+],
+[
+3632,
+"      single mechanic into Natanz to deliver a payload via USB and attacked five vendors as prerequisites for"
+],
+[
+3633,
+"      the attack.199"
+],
+[
+3634,
+""
+],
+[
+3635,
+"   •  OPM was breached by an APT based in China, affecting tens of millions of SF-86 records. Attackers"
+],
+[
+3636,
+"      used a credential they had stolen from a subcontractor to gain access to OPM.200"
+],
+[
+3637,
+""
+]
+]
+},
+{
+"id": "V34",
+"category": "Human Intelligence",
+"name": "Bribes and cooperation",
+"first_line": 3695,
+"last_line": 3721,
+"lines": [
+[
+3695,
+"Bribes and Cooperation"
+],
+[
+3696,
+""
+],
+[
+3697,
+"People can be paid or persuaded to take actions on behalf of an adversary. This could include getting them to"
+],
+[
+3698,
+"do something “as a favor” or simply cooperating with people who already have an agenda (e.g., disgruntled"
+],
+[
+3699,
+"employees seeking revenge, ideological employees serving a cause). This agenda or ideology can be nurtured"
+],
+[
+3700,
+"and encouraged by the adversary. Note that, in accordance with the principles described above, individuals"
+],
+[
+3701,
+"do not have to be bribed to (knowingly) do something that is wrong, nor do they need to perceive this as a"
+],
+[
+3702,
+"bribe. They can often be fooled into thinking that what they are doing is legitimate (e.g., “we’re paying you to"
+],
+[
+3703,
+"try out this great new demo product”). Examples:"
+],
+[
+3704,
+""
+],
+[
+3705,
+"   •  Ana Montes was a Cuban spy within the U.S. intelligence community for well over a decade, recruited"
+],
+[
+3706,
+"      based on her views against U.S. policy toward Central America.202"
+],
+[
+3707,
+""
+],
+[
+3708,
+"   •  Robert Hanssen, “the most damaging spy in Bureau history,” claimed that his motivation was purely"
+],
+[
+3709,
+"      financial (although those who knew him suggest additional motivators).203"
+],
+[
+3710,
+""
+],
+[
+3711,
+"201 Defense Security Service and National Counterintelligence and Security Center, “Counterintelligence: Best Practices for"
+],
+[
+3712,
+"Cleared Industry,” undated."
+],
+[
+3713,
+"202 FBI, “Ana Montes: Cuban Spy,” webpage, undated-a."
+],
+[
+3714,
+"203 “What Made the American Turncoat Tick?” CNN, May 10, 2002."
+],
+[
+3715,
+""
+],
+[
+3716,
+"                                                                                                67"
+],
+[
+3717,
+"\f                                      Securing AI Model Weights: Preventing Theft and Misuse of Frontier Models"
+],
+[
+3718,
+""
+],
+[
+3719,
+"   •  In 2023, two Navy sailors were arrested for transmitting sensitive military information to the People’s"
+],
+[
+3720,
+"      Republic of China in exchange for bribes,204 one of the sailors pleaded."
+],
+[
+3721,
+""
+]
+]
+},
+{
+"id": "V35",
+"category": "Human Intelligence",
+"name": "Extortion",
+"first_line": 3722,
+"last_line": 3738,
+"lines": [
+[
+3722,
+"Extortion"
+],
+[
+3723,
+""
+],
+[
+3724,
+"Instead of providing benefits, an adversary can threaten a person with physical harm, legal harm, financial"
+],
+[
+3725,
+"harm, and more. State actors might have substantial leverage (e.g., putting people in jail), but even fairly"
+],
+[
+3726,
+"noncapable actors can have significant leverage: Even minor criminals can find out where a person lives and"
+],
+[
+3727,
+"threaten to stab them. Leverage can also be applied to friends and family of the target."
+],
+[
+3728,
+""
+],
+[
+3729,
+"    Adversaries will often generate their own leverage for extortion—for example, convincing someone to"
+],
+[
+3730,
+"take some small illegitimate action (e.g., just copy this file) under the pretense this is not a big deal, then clar-"
+],
+[
+3731,
+"ify that it was a huge deal and threaten to turn them in unless they continue to cooperate. This could range"
+],
+[
+3732,
+"from simple tactics, such as persuading a local criminal to offer someone $1,000 to do something, to more"
+],
+[
+3733,
+"extreme tactics, such as systematically arresting or kidnapping and torturing family members. The sever-"
+],
+[
+3734,
+"ity of the tactic influences both the difficulty and the amount of risk such a strategy would entail. Example:"
+],
+[
+3735,
+""
+],
+[
+3736,
+"   •  Russia was accused of forcing Ukrainian intelligence officers to spy for Russia by threatening to kill"
+],
+[
+3737,
+"      their families.205"
+],
+[
+3738,
+""
+]
+]
+},
+{
+"id": "V36",
+"category": "Human Intelligence",
+"name": "Candidate placement",
+"first_line": 3739,
+"last_line": 3754,
+"lines": [
+[
+3739,
+"Candidate Placement"
+],
+[
+3740,
+""
+],
+[
+3741,
+"In a more sophisticated variation, capable adversaries may employ and train people before they join the orga-"
+],
+[
+3742,
+"nization and help them become strong candidates for sensitive roles. This is a much more costly (and less"
+],
+[
+3743,
+"opportunistic) methodology, but once deployed it can be much more effective in ensuring reliable and exten-"
+],
+[
+3744,
+"sive access. Note that this does not require training people for the specific organization: Many organizations"
+],
+[
+3745,
+"filter candidates based on similar criteria, so only limited adjustments are needed per company. Thus, actors"
+],
+[
+3746,
+"who use this attack vector at scale (e.g., capable state actors) can draw on existing agents who were trained"
+],
+[
+3747,
+"long before the specific organization was set as the target. Examples:"
+],
+[
+3748,
+""
+],
+[
+3749,
+"   •  Marcus Klingberg, deputy head of the Institute of Biological Research in Israel, who passed information"
+],
+[
+3750,
+"      regarding Israeli chemical and biological weapons research to the Soviet Union206"
+],
+[
+3751,
+""
+],
+[
+3752,
+"   •  Kim Philby, MI5 executive who was a Russian agent207"
+],
+[
+3753,
+"   •  Hanjuan Jin, software engineer at Motorola Inc., accused of sending confidential materials to China.208"
+],
+[
+3754,
+""
+]
+]
+},
+{
+"id": "V37",
+"category": "Human Intelligence",
+"name": "Organizational leverage attacks",
+"first_line": 3755,
+"last_line": 3779,
+"lines": [
+[
+3755,
+"Organizational Leverage Attacks"
+],
+[
+3756,
+""
+],
+[
+3757,
+"At the more strategic or institutional level, the organization itself can be coerced or fooled into playing into"
+],
+[
+3758,
+"the adversary’s hand. An adversary can build financial or legal leverage over an organization—for example,"
+],
+[
+3759,
+""
+],
+[
+3760,
+"204 “2 Navy Sailors Arrested, Accused of Providing China with Information,” CBS News, updated August 3, 2023."
+],
+[
+3761,
+"205 Joe Barnes, “Russia Forces Ukrainians to Become Spies by Threatening to Kill Their Families,” The Telegraph, February 6,"
+],
+[
+3762,
+"2024."
+],
+[
+3763,
+"206 William Grimes, “Marcus Klingberg, Highest-Ranking Soviet Spy Caught in Israel, Dies at 97,” New York Times, Decem-"
+],
+[
+3764,
+"ber 3, 2015."
+],
+[
+3765,
+"207 “Harold ‘Kim’ Philby and the Cambridge Three,” Nova Online, undated."
+],
+[
+3766,
+"208 FBI, Chicago Division, “Suburban Chicago Woman Sentenced to Four Years in Prison for Stealing Motorola Trade Secrets"
+],
+[
+3767,
+"Before Boarding Plane to China,” August 29, 2012."
+],
+[
+3768,
+""
+],
+[
+3769,
+"                                                                                                68"
+],
+[
+3770,
+"\f                                                                      Detailed List of Attack Vectors"
+],
+[
+3771,
+""
+],
+[
+3772,
+"through investments or grants that appear innocent initially but are then used to force the organization into"
+],
+[
+3773,
+"giving access. This can be done without the organization realizing that it is now compromised. For example,"
+],
+[
+3774,
+"an investor can promote a collaboration with a different institution that includes providing them legitimate"
+],
+[
+3775,
+"access (e.g., using their software). Example:"
+],
+[
+3776,
+""
+],
+[
+3777,
+"   •  The U.S. Department of Justice accused Huawei of using its legitimate business with U.S. companies to"
+],
+[
+3778,
+"      steal trade secrets.209"
+],
+[
+3779,
+""
+]
+]
+},
+{
+"id": "V38",
+"category": "Human Intelligence",
+"name": "Organizationally approved access",
+"first_line": 3780,
+"last_line": 3793,
+"lines": [
+[
+3780,
+"Organizationally Approved Access"
+],
+[
+3781,
+""
+],
+[
+3782,
+"Like organizational leverage attacks, these attacks can be implemented with the known cooperation of some"
+],
+[
+3783,
+"or all of the executive leaders of the organization. The organization can be paid to provide access to sensitive"
+],
+[
+3784,
+"materials, often covertly. Example:"
+],
+[
+3785,
+""
+],
+[
+3786,
+"   •  Carnivore was a wiretap tool developed and used by the FBI to monitor internet usage during the late"
+],
+[
+3787,
+"      1990s and early 2000s. Its use was permissible by court authorization.210"
+],
+[
+3788,
+""
+],
+[
+3789,
+"209 U.S. Department of Justice, “Chinese Telecommunications Conglomerate Huawei and Subsidiaries Charged in Racketeer-"
+],
+[
+3790,
+"ing Conspiracy and Conspiracy to Steal Trade Secrets,” press release, February 13, 2020."
+],
+[
+3791,
+"210 FBI, “Robert Hanssen,” webpage, undated-b."
+],
+[
+3792,
+""
+],
+[
+3793,
+"                                                                                                69"
+]
+]
+}
+]

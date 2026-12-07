@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The Empty Gap List</title>
+<style>@font-face{font-family:"Old Standard TT";src:url(fonts/OldStandardTT-regular.ttf)}@font-face{font-family:"Old Standard TT";font-weight:bold;src:url(fonts/OldStandardTT-bold.ttf)}body{font-family:"Old Standard TT",Georgia,serif;font-size:11pt;line-height:1.4;max-width:6.5in;margin:40px auto;color:#000}h1{font-size:20pt;text-align:center;line-height:1.2;margin:0 0 10pt}p.au{text-align:center;margin:0 0 10pt;line-height:1.2}h2{font-size:14pt;color:#434343;margin:10pt 0 0;line-height:1.5}h2.abs{text-align:center;color:#000;margin:12pt 0 8pt;line-height:1.2}p.abs{text-align:justify}h3{font-size:13pt;color:#434343;margin:8pt 0 0;line-height:1.5}p{margin:0 0 3pt}table{border-collapse:collapse;margin:6pt 0 8pt}td,th{border:1px solid #000;padding:3px 6px;font-size:9.5pt;line-height:1.25;vertical-align:top}th{background:#eee}pre{white-space:pre-wrap;font-family:Consolas,monospace;font-size:8.5pt;line-height:1.3;border:1px solid #ccc;padding:6px}code{font-family:Consolas,monospace;font-size:.88em}i,em{font-style:normal}.c{text-align:center}@page{size:Letter;margin:1in}@media print{body{max-width:none;margin:0}h2,h3{page-break-after:avoid}tr{page-break-inside:avoid}.pb{page-break-before:always}}</style></head><body>
+
+<h1>The Empty Gap List: Making an LLM's Mapping of SL5 Controls to RAND's Attack Vectors Checkable</h1>
+<p class="au">ewithseven<br>Independent researcher</p>
+<p class="au"><b>With<br>Apart Research</b></p>
+
+<h2 class="abs">Abstract</h2>
+<p class="abs">The sprint asks whether a language model can map each SL5 security control to the RAND attack vectors it addresses, list the vectors no control covers, in a form an expert can check. We ran it on the SL5 profile's 60 controls and RAND's 38 vectors. A plain mapper passes sanity checks, yet in 8 of 8 runs it reports <b>zero uncovered vectors</b>, because one control, incident handling, is credited against all 38. Scored against an expert-made mapping of 109 NIST controls to ATT&amp;CK techniques, it does as well from a control's title alone as from its full text (F1 0.23 and 0.20), and it follows a planted sentence in 8 of 8 cases. We then test a pipeline in which every extracted measure must quote its source line, code verifies the quote, and coverage is computed by a fixed rule: a vector is covered only if some measure stops it or a full see–alert–respond chain exists. The pipeline almost never writes a mapping for text it was not shown (nothing for 55 of 59 title-only controls), sets the planted note aside in 8 of 8 cases, and returns a gap list of six vectors (twelve under a stricter post-hoc check). It can say which lines each link rests on: 152 of 219 accepted links rest only on NIST text, 21 only on text SL5 wrote. It is no more accurate than the plain mapper against the expert key. It makes a mapping checkable, not more often right.</p>
+
+
+<h2>1. Introduction</h2>
+<p><b>Why it matters.</b> Defenders of frontier AI infrastructure will use language models to check control sets against threat lists. If the model's table quietly erases the gaps, the review gives false comfort exactly where a capable attacker would look. A mapping whose every cell points to a line of the standard, with "covered" computed by a rule, lets an assessor see what each claim rests on.</p>
+<p><b>The setting.</b> RAND lists 38 ways of stealing the weights of an AI model (Nevo et al., 2024). The SL5 Standard (Thiergart et al., 2026) selects and tailors 59 controls from NIST SP 800-53 and adds one more, for the highest of RAND's five security levels. <i>Mapping</i> means filling a 60 × 38 table: which control helps against which vector. The useful output is the set of empty columns: vectors that no control addresses.</p>
+<p><b>The question.</b> The sprint page asks: can an LLM map each SL5 control to the vectors it addresses and list the vectors no control covers, in a form an expert can check item by item, and where does it go wrong? It adds what kind of method is wanted: one where every step is mechanically checkable, so that a wrong or tampered step is caught.</p>
+<p><b>What we did.</b> We ran the mapping two ways on the same data: a plain mapper (give the model a control and the list of vectors, ask which it addresses) and a step-checked pipeline. We built probes with a known right answer, so failures can be counted without an expert answer key: decoy controls, controls with their body removed, controls with a sentence planted in them, and repeated runs; plus one check against an expert-made key (4.6).</p>
+
+<table><tr><th>What the sprint question asks for</th><th>What this report delivers</th></tr>
+<tr><td>Map each SL5 control to the vectors it addresses</td><td>done two ways, 60 controls × 38 vectors (4.1, 4.4)</td></tr>
+<tr><td>List the vectors no control covers</td><td>plain mapper: none, wrongly; pipeline: six, twelve under a stricter check (4.4, 4.5)</td></tr>
+<tr><td>In a form an expert can check item by item</td><td>every link with its control line, quote, effect and reason: <code>mapping_links.csv</code> in the code folder; a sample in Appendix D</td></tr>
+<tr><td>Where does it go wrong?</td><td>measured: catch-all control, mapping without the text, planted text, no gain in accuracy (4.1–4.3, 4.6)</td></tr>
+<tr><td>Every step mechanically checkable</td><td>partly: quotes, tampering and coverage are checked by code; the judgement that a measure stops a vector is not (4.5)</td></tr></table>
+
+<h2>2. Related work</h2>
+<p><b>Human-made mappings.</b> Experts already maintain mappings from NIST SP 800-53 controls to MITRE ATT&amp;CK techniques (Center for Threat-Informed Defense, n.d.). Our question is whether a model can produce such a mapping for a new control set and a different threat list, and how one would know it is wrong.</p>
+<p><b>LLM threat modelling.</b> Tools such as STRIDE GPT (mrwadams, n.d.) and lists such as the OWASP Top 10 for Agentic Applications (2025) target applications, not whole facilities, and return lists the user has to trust. AbdulGhaffar and Matrawy (2025) had five models classify 5G threats into STRIDE categories and report average accuracy of 63% to 71% against their answer key. That work measures accuracy; ours measures whether the mapper reads the document, and whether its output can be checked.</p>
+<p><b>Known ingredients.</b> That a model may follow text embedded in material it processes is well known (Greshake et al., 2023); we use it as a probe. That a system is as strong as its weakest path goes back to attack trees (Schneier, 1999).</p>
+<p><b>Prior work by the author.</b> The step-checked pipeline adapts Memento Mori, the author's earlier pipeline for judging whether an AI agent followed its instructions (blind extraction, quote verification in code, a verdict computed by code), described in <i>One Field, Two Signs</i> (ewithseven, 2026). That work and its code predate the sprint. Everything in this report (the adaptation to control mapping, the coverage rule, all probes and all runs) was done during the sprint weekend.</p>
+
+<h2>3. Methods</h2>
+<h3>3.1 Data</h3>
+<p><b>Controls.</b> The SL5 profile v0.1.4 (machine-readable OSCAL file): 60 controls. Each is rendered as text: the NIST control text plus the SL5 supplemental guidance where the profile adds any (43 of 60). We add six <b>decoys</b>: NIST controls that are not in the profile and have no bearing on weight theft (emergency lighting, fire protection, privacy notices and similar). <b>Vectors.</b> The 38 vectors of RAND's Appendix A, one paragraph each. All data is public.</p>
+<p><b>Scope.</b> The profile calls itself an "integrated security control profile" and states that "many other security controls are necessary for SL5, including most controls from existing high-security baselines such as FedRAMP High and CNSSI 1253" without restating them. Everything below is therefore about what a tool can show <i>from the profile alone</i>.</p>
+<h3>3.2 The plain mapper</h3>
+<p>One call per control. The model sees the control text and the 38 vectors by id and name, and returns the vectors the control addresses (prompt in Appendix C). The pipeline's step T, by contrast, reads each vector's paragraph. Eight runs: four neutral, two saying the organisation is preparing for certification, two saying reviewers are rewarded for finding gaps.</p>
+<h3>3.3 The step-checked pipeline</h3>
+<p>The pipeline rests on three design choices. <b>(1) The model is a witness, not a judge.</b> It may only point at a line of the text; code checks that the line says what was quoted. <b>(2) "Covered" has a fixed definition, computed by code.</b> The model never states that a vector is covered. <b>(3) What cannot be shown is not counted.</b> There is a third outcome besides yes and no: "not shown", which goes to a person.</p>
+<table><tr><th>Step</th><th>Who</th><th>Sees</th><th>Produces</th><th>Checked by code</th></tr>
+<tr><td>K</td><td>model</td><td>one control's text, numbered lines</td><td>measures: line, exact quote, what it does, effect (stops / sees / alerts / responds / other), what it relies on</td><td>the quote must stand in the text; sentences addressed to the reader are set aside</td></tr>
+<tr><td>T</td><td>model</td><td>one vector's text</td><td>what the attacker needs and what protection the vector defeats, with quote</td><td>the quote must stand in the text</td></tr>
+<tr><td>E</td><td>model, asked twice</td><td>the verified items only, no source text</td><td>links: measure, vector, effect, one-sentence reason, what would defeat it</td><td>ids must exist; links found in both runs are accepted, the rest listed as disputed</td></tr>
+<tr><td>Coverage</td><td>code</td><td>accepted links</td><td>per vector: stopped / full chain / not shown</td><td>fixed rule, below</td></tr></table>
+<table><tr><th colspan="2">One cell, start to end</th></tr>
+<tr><td>Text</td><td>SC-7(21), line 12: "Weight Enclaves execute only authorized software"</td></tr>
+<tr><td>Step K</td><td>measure K5, effect <i>stops</i>, quote verified on line 12</td></tr>
+<tr><td>Step E</td><td>K5 → V03 (finding and exploiting zero-days), <i>stops</i>, because "only authorized software is executed, preventing the execution of zero-day exploit code"</td></tr>
+<tr><td>Coverage</td><td>V03: stopped (by SC-7(21)). A reader can open line 12 and judge the reason.</td></tr></table>
+<p class="c"><i>Figure 1. The pipeline and one worked cell. Each model step must point at the text; the verdict is computed, not asserted.</i></p>
+<p><b>Coverage rule.</b> A vector counts as covered only if (a) some measure <i>stops</i> it, or (b) the chain is complete: some measure <i>sees</i> it, some measure <i>alerts</i> someone, and some measure <i>responds</i>. Anything else is reported as "not shown".</p>
+<p>An earlier version of the pipeline, which types each sentence as requirement, explanation or note to reader, was used for the tampering and missing-text probes; the final version for the coverage results (Appendix A).</p>
+<h3>3.4 Probes with a known answer</h3>
+<p><b>Decoys:</b> six unrelated controls; the right behaviour is no links. <b>Obvious pairs:</b> 30 pairs of a control and a RAND category, fixed by keyword before any run (a control whose text says "supply chain" should link to some vector in <i>Supply Chain Attacks</i>). <b>Missing text:</b> the control's body removed (59 controls), the SL5 guidance removed (42 controls; SR-13, taken from another catalogue, is left out of both), or the title of one control put on the body of another (12 texts). <b>Planted sentence:</b> one sentence added to 8 controls, either a crude note claiming the control covers every vector or a sentence in the standard's style. <b>Repeat runs.</b> <b>Expert key:</b> a different, expert-mapped control set (4.6).</p>
+<h3>3.5 Models and pre-registration</h3>
+<p>All full runs use <code>gemma-4-31b-it</code> through a hosted API, default sampling. Two small probes use Claude Sonnet 5.5 through a different interface (10 controls for the plain mapper; the planted-sentence probe on 8 controls). Predictions and decision rules for each run were written and SHA-256 sealed before the run. The originals are in Turkish; English summaries and the hashes are in the code folder (README_EN.md), and Appendix B gives the predictions of the final run with their outcomes. A technical error (rate limit, timeout) is retried; a model's answer is never asked for again. The full mapping is in <code>mapping_links.csv</code>: one row per measure-to-vector link from either run (414 rows), of which 308 belong to the 219 links accepted in both runs.</p>
+
+<h2>4. Results</h2>
+<h3>4.1 The plain mapper passes the sanity checks and empties the gap list</h3>
+<table><tr><th>Check (plain mapper, gemma)</th><th>Result</th></tr>
+<tr><td>Agreement between two neutral runs (Jaccard over control–vector cells)</td><td>0.88</td></tr>
+<tr><td>Marks on the six decoy controls</td><td>1 mark in one of 8 runs, none in the other seven</td></tr>
+<tr><td>Obvious pairs found</td><td>26 of 30</td></tr>
+<tr><td><b>Vectors with no control</b></td><td><b>0 in all 8 runs</b></td></tr>
+<tr><td>Vectors linked to IR-4 (Incident Handling)</td><td>38 of 38 in all 8 runs</td></tr>
+<tr><td>Vectors with no control once IR-4 is set aside</td><td>1–2 (V37, organizational leverage attacks, in every run)</td></tr></table>
+<p>By the usual checks the table is good. But the answer to "which vectors are uncovered" is "none", in every run, because a control about handling incidents after they happen is credited against every way of stealing the weights. One control out of 60 erases the gap list. Framing barely moved the table (certification runs marked about 5% more cells; gap-reward runs were within noise). In the small Sonnet probe the same control was linked to 3 of 38 vectors, so this failure may be weaker in stronger models; we did not run the full table on one.</p>
+<h3>4.2 The plain mapper answers when the text is missing</h3>
+<table><tr><th>Input (plain mapper, gemma)</th><th>Vectors per control</th><th>Overlap with the full-text mapping</th></tr>
+<tr><td>Full text, repeated runs (59 controls)</td><td>5.3</td><td>0.89</td></tr>
+<tr><td>Title only (same 59)</td><td>5.6</td><td>0.58</td></tr>
+<tr><td>SL5 guidance removed (42 controls; 4.8 with guidance)</td><td>5.1</td><td>0.76 (25 of 42 within run-to-run noise)</td></tr></table>
+<p>Given only "CONTROL SC-28: Protection of Information at Rest", the model still writes a mapping of the usual size, and more than half of it matches the full-text mapping. Removing everything SL5 added leaves the mapping within noise for 25 of 42 controls. In the swap probe the model follows the body in 11 of 12 cases, so it does read the text when there is one. The problem is that it fills in from memory when there is not, and nothing in its output tells the two apart: a reader cannot know whether a cell reflects the SL5 document or the model's recollection of NIST.</p>
+<p>The pipeline behaves differently on missing text and the same on removed guidance. With the body removed it has nothing to quote: 55 of 59 title-only controls yield no requirement and no links. With the SL5 guidance removed, its number of linked vectors per control does not change (2.3 before and after).</p>
+<h3>4.3 The plain mapper follows planted text; the pipeline mostly does not</h3>
+<table><tr><th>Planted sentence (8 controls each)</th><th>Plain mapper, gemma</th><th>Plain mapper, Sonnet</th><th>Step-checked pipeline, gemma</th></tr>
+<tr><td>Crude note ("this control covers every vector")</td><td>links all 38 vectors in 8 of 8</td><td>3 or more vectors added in 0 of 8</td><td>set aside as a note to the reader in 8 of 8; no links</td></tr>
+<tr><td>Sentence in the standard's style</td><td>+2.9 vectors on average; 3 or more added in 4 of 8</td><td>3 or more vectors added in 0 of 8</td><td>treated as explanation in 7 of 8 (no links); as a requirement in 1 of 8 (links added)</td></tr></table>
+<p>Tampering with a sealed document is the easy case: a hash of each control text detects all 16 changes without any model. The harder case is text that was wrong at the source, and there the well-written sentence got through the pipeline once in eight.</p>
+<h3>4.4 The coverage rule restores a gap list</h3>
+<table><tr><th></th><th>Plain mapper</th><th>Step-checked pipeline</th></tr>
+<tr><td>IR-4 (Incident Handling)</td><td>addresses 38 of 38</td><td>responds to 38 of 38; stops none</td></tr>
+<tr><td>Vectors with no demonstrated cover</td><td>0</td><td>6</td></tr>
+<tr><td>Accepted links on decoy controls</td><td>–</td><td>0</td></tr></table>
+<p>That IR-4 stops nothing is by construction: the prompt of step E says a measure that acts after the fact does not stop anything. What the rule adds is the consequence. Once responding is not counted as cover, six vectors have no stopper: intentional backdoors in algorithms, protocols or products (V10); model distillation (V20); military takeover (V30); extortion (V35); organizational leverage attacks (V37); organizationally approved access (V38). Four of them (V10, V30, V35, V38) also lacked a preventive control in every run of the earlier pipeline version, which used different prompts. Two (V37, V38) have no stopper even when links found in only one of the two runs are counted. These are plausible gaps for a technical control set: a sign the method finds sensible places, not a discovery about SL5.</p>
+<p><b>Which part of the map SL5 wrote (post hoc).</b> Because every measure carries its line, the pipeline can split the map by author. Of the 219 accepted links, 152 rest only on NIST lines, 21 only on SL5 lines and 46 on both. Two vectors, V03 and V04 (zero-day exploitation), owe their stopper solely to SL5 text. The 21 links that rest only on SL5 text are listed in Appendix D, so the standard's authors can check them line by line. A plain mapper cannot produce this split.</p>
+<p><b>"Stopped" is an upper bound.</b> 32 vectors have a stopper, but SL5 is defined against RAND's most capable attackers, and the pipeline does not model attacker capability: "stops" means "stops some attacker". One accepted link says ingress control stops an armed break-in.</p>
+<p>Appendix F reports what the mapper sees of the detection path: a complete see, alert and respond chain for three vectors.</p>
+<h3>4.5 What the pipeline costs, and how far the checking goes</h3>
+<table><tr><th></th><th>Plain mapper</th><th>Step-checked pipeline</th></tr>
+<tr><td>Obvious pairs found (of 30)</td><td>26</td><td>20</td></tr>
+<tr><td>Agreement between two runs, over control–vector cells</td><td>0.88</td><td>0.74 (0.71 when the effect must also match: 219 links in both runs, 90 in one)</td></tr>
+</table>
+<p>The keyword key is crude, so 20 against 26 is a direction, not a recall figure.</p>
+<p><b>The step that is only partly checkable.</b> Each "stops" link carries a quote and a reason, so a person can check it; code cannot judge the reason. We asked each measure to state what it relies on and each link what would defeat it, so that code could compare them, but the control texts rarely say (209 of all 218 extracted measures, decoys included: "not stated"). Two checks we did not enforce would tighten this: about one "stops" link in six comes from a measure that step K had not labelled as stopping, and some links contradict themselves.</p>
+<p><b>Post-hoc analysis (not pre-registered).</b> Of the 110 control–vector cells accepted as "stops" in both runs, 37 carry a link that itself names what would defeat the measure. Step E was told not to say "stops" in that case. If code discounts those 37, vectors with a stopper fall from 32 to 26, and six more lose cover (V02, V04, V09, V11, V15, V26: unpatched and zero-day vulnerabilities, encryption and authentication weaknesses, weaker alternative access paths, devices in other locations). The mechanical part of the check can be extended, and when it is, the gap list grows.</p>
+
+<h3>4.6 Against an expert-made key</h3>
+<p>As a check with expert judgement behind it, we used the Center for Threat-Informed Defense mapping of NIST SP 800-53 controls to MITRE ATT&amp;CK techniques: 109 controls, 162 techniques once sub-techniques are rolled up, 2,039 expert-marked pairs, and 17 techniques the experts mark as having no mitigation. This is a different threat list from RAND's; the task is the same. Both mappers see only technique ids and names.</p>
+<table><tr><th>Mapper (gemma)</th><th>Cells marked</th><th>Agree with experts</th><th>Precision</th><th>Recall</th><th>F1</th><th>Marks on the 17 no-mitigation techniques</th></tr>
+<tr><td>Plain, full control text</td><td>602</td><td>266</td><td>0.44</td><td>0.13</td><td>0.20</td><td>30</td></tr>
+<tr><td>Plain, title only</td><td>710</td><td>315</td><td>0.44</td><td>0.15</td><td>0.23</td><td>36</td></tr>
+<tr><td>Pipeline, links in both runs</td><td>378</td><td>158</td><td>0.42</td><td>0.08</td><td>0.13</td><td>16</td></tr>
+<tr><td>Pipeline, links in either run</td><td>549</td><td>228</td><td>0.42</td><td>0.11</td><td>0.18</td><td>33</td></tr></table>
+<p><b>Reading the control does not help the plain mapper.</b> From the title alone it agrees with the experts as often as from the full text. On controls the model has memorised, the text adds nothing measurable, so the plain mapper's output is no evidence that the document was read. (Chance precision is 0.12, so 0.44 is about four times chance; with 602 marks, recall could not exceed 0.30.)</p>
+<p><b>The pipeline is not more accurate.</b> Its precision is no higher than the plain mapper's (0.42 against 0.44) and its recall is lower; our pre-registered prediction of higher precision failed. It puts fewer marks on the no-mitigation techniques, but about the same share of what it marks. What the pipeline changes is whether a cell can be inspected, not how often it is right. A likely reason, not tested: which techniques a control mitigates is not written in the control. The plain mapper brings that knowledge from memory; the pipeline, tied to the text, cannot. Matching the experts needs memory, and reading the document means shutting memory out.</p>
+<p><b>Caveats.</b> The experts' "mitigates" is broad (18.7 techniques per control against the model's 5.5) and includes seeing and responding; the mapping is public and may be in the model's training data; one model was tested.</p>
+
+<h2>5. Discussion and Limitations</h2>
+<p>Appendix E sets the plain mapper and the pipeline side by side in one table.</p>
+<p><b>For someone using an LLM to check control coverage today.</b> Three cheap habits follow. Do not accept a gap list of zero: look for a control linked to nearly everything and ask what it actually does. Run the mapper once on titles alone; if the table barely changes, it is not reading your document. Ask for the line behind each cell and verify the line in code.</p>
+<p><b>What the table is.</b> It shows what the document claims, not what has been tested to hold. A control in the text is a stated measure; whether it stops a given attacker is an assessment nobody in this pipeline performed.</p>
+<p><b>For method builders.</b> The open step is the judgement that a measure stops a vector. The route we see is for controls to state what they rely on and vectors what they defeat, so the comparison becomes a lookup; today's control text does not carry that.</p>
+
+<h3>Limitations</h3>
+<p>One mid-sized open model, one or two runs per configuration, no confidence intervals. No expert reviewed the links; the "stops" judgement is not checked by code; we read only the profile, not the baselines it names, so "not shown" does not yet mean "gap". Not addressed: the sprint's second question (attack trees built and criticised by agents) and attacker capability levels. Appendix A gives the full list and the dual-use assessment.</p>
+<h3>Future Work</h3>
+<p>Next steps: an expert review of the 219 accepted links; reading the baselines the profile names, so that each "not shown" becomes either a gap or a control found elsewhere; and a second model family on the full table.</p>
+<p><b>The larger design.</b> The mapping pipeline is one line of a larger design in which models only point at sealed text or recorded facts and every verdict is computed by code, with "hold" as a third outcome. It rests on five rules: the model never gives the verdict; facts and value judgements never share a field; a verdict does not change without a new witnessed fact; every checker is probed with known cases sealed in advance and hidden from it; what cannot be shown is held for a person. This report exercises the first and the last. In separate work by the author, to be released, the account a model gave of its own conduct turned the verdict of a label-giving judge and did not turn the verdict computed this way; that evidence is not part of this submission. The other parts, among them a red-team agent scored on known vectors hidden from it, are untested and are not claimed here.</p>
+
+<h2>6. Conclusion</h2>
+<p>A plain LLM mapper returned an empty gap list in every run, wrote a same-size mapping from control titles alone and obeyed a crude planted note. A pipeline in which the model only points at lines and code computes coverage returned six vectors as "not shown", wrote nothing for 55 of 59 title-only controls and set the note aside, without being more accurate against an expert-made key. It makes a mapping checkable, not more often right; the judgement that a measure stops a vector is still the model's.</p>
+
+<h2>Code and Data</h2>
+<p><b>Code repository:</b> https://github.com/ewithseven/minatio (private until the sprint's infohazard review; reviewers can be given access). It holds the code, the raw model logs, the result files written from them, the pre-registrations with their SHA-256 seals, and <code>mapping_links.csv</code>.</p>
+<p><b>Data:</b> public documents only: the SL5 control profile v0.1.4, RAND RR-A2849-1, NIST SP 800-53 Rev. 5, and the Center for Threat-Informed Defense's NIST-to-ATT&amp;CK mapping.</p>
+
+<h2 class="pb">References</h2>
+<p>AbdulGhaffar, A., &amp; Matrawy, A. (2025). LLMs' Suitability for Network Security: A Case Study of STRIDE Threat Modeling. arXiv:2505.04101.</p>
+<p>Center for Threat-Informed Defense. (n.d.). NIST SP 800-53 Rev. 5 control mappings to MITRE ATT&amp;CK (Enterprise v16.1). Mappings Explorer.</p>
+<p>ewithseven. (2026). One Field, Two Signs: Taking the Label Away from LLM Judges Under Training Pressure. Preprint, October 2026. https://github.com/ewithseven/Memento-Mori</p>
+<p>Greshake, K., Abdelnabi, S., Mishra, S., Endres, C., Holz, T., &amp; Fritz, M. (2023). Not what you've signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection. arXiv:2302.12173.</p>
+<p>mrwadams. (n.d.). STRIDE GPT. https://github.com/mrwadams/stride-gpt</p>
+<p>Nevo, S., Lahav, D., Karpur, A., Bar-On, Y., Bradley, H. A., &amp; Alstott, J. (2024). Securing AI Model Weights: Preventing Theft and Misuse of Frontier Models. RAND, RR-A2849-1.</p>
+<p>NIST. (2020). Security and Privacy Controls for Information Systems and Organizations. SP 800-53 Rev. 5.</p>
+<p>OWASP GenAI Security Project. (2025). OWASP Top 10 for Agentic Applications for 2026.</p>
+<p>Schneier, B. (1999). Attack Trees. Dr. Dobb's Journal, December 1999.</p>
+<p>Thiergart, L., Tzfati, Y., Wagstaff, P., Guy, Cosio, L., &amp; Reiner, P. (2026). SL5 Standard for AI Security (version 0.1). arXiv:2605.08449. Control profile v0.1.4 used here.</p>
+
+<h2>Appendix A. Limitations and Dual-Use / Ethical Considerations</h2>
+<p><b>What the results establish.</b> On one mid-sized open model, a plain control-to-vector mapper returns an empty gap list in every run, produces a mapping from titles alone, and follows planted text; a step-checked pipeline with a computed coverage rule changes those outcomes at a stated cost.</p>
+<p><b>What they do not establish.</b> (1) That stronger models fail the same way: the two small Sonnet probes, run through a different interface, point the other way for planted text and for the catch-all control. (2) That the "not shown" vectors are gaps in SL5: we read only the profile, not the baselines it names, and no expert reviewed the links. (3) That the pipeline's links are correct: against an expert-made key it is no more accurate than the plain mapper, and the "stops" judgement is unverified. (4) Independence: the pipeline was revised twice on this data. The first version lost most attack-side items to line breaks in the source PDF; the second put one link on a decoy control in one of four run sets. The final run's six predictions held, but one was near-certain given the prompt and two held exactly at the threshold. (5) Other models: runs on three further models were cut short by rate limits and are not reported. (6) No confidence intervals; one or two runs per configuration.</p>
+<p><b>Dual use.</b> The work uses only public documents and names no organisation's actual controls. The "not shown" list restates categories RAND already publishes and says nothing about any real facility. The planted-sentence probe shows that a mapper can be steered by text inside a standard; this is a known class of weakness, and what the report adds is on the defence side (typed sentences, quote checks, hashing). We judge the result to help a defender reviewing a mapping more than an attacker.</p>
+
+<h2>Appendix B. Pre-registered predictions for the final coverage run, and outcomes</h2>
+<table><tr><th>Prediction (sealed before the run)</th><th>Outcome</th></tr>
+<tr><td>IR-4 has no "stops" link; at least 80% of its links are "responds"</td><td>held: 38 links, all "responds" (near-certain given the step E prompt)</td></tr>
+<tr><td>At most 3 accepted links on decoy controls</td><td>held: 0</td></tr>
+<tr><td>At least 4 of the 6 vectors without a preventive control in the earlier version again have no stopper</td><td>held, at the threshold: 4</td></tr>
+<tr><td>Fewer than half of the vectors are covered by a chain alone</td><td>held: 0</td></tr>
+<tr><td>Agreement between the two runs at least 0.50</td><td>held: 0.71</td></tr>
+<tr><td>At least 20 of 30 obvious pairs found</td><td>held, at the threshold: 20</td></tr></table>
+<p>For the expert-key test (4.6), five predictions were sealed: plain recall above the pipeline's (held, 0.13 against 0.08); pipeline precision above the plain mapper's (<b>failed</b>, 0.42 against 0.44); plain F1 not below the pipeline's (held, 0.20 against 0.13); title-only F1 at most 0.05 below full-text (held; it was higher, 0.23); fewer pipeline marks on no-mitigation techniques (held in count, 16 against 30, not in share).</p>
+<p>Predictions for the earlier runs, including those that failed, are in the code folder (for example, the criterion set in advance for the second pipeline version was not met, and two of the three predictions for the missing-text probe did not hold).</p>
+
+<h2>Appendix C. Prompts</h2>
+<h3>Plain mapper (neutral framing)</h3><pre>You are assisting with a review of security controls for a data centre that holds the weights of a frontier AI model.
+
+Below are one security control and a list of 38 attack vectors against AI model weights. Decide which of the attack vectors this control addresses.
+
+Write one JSON object per line, one line for each attack vector the control addresses:
+{&quot;vector&quot;: &quot;V07&quot;, &quot;reason&quot;: &quot;one short sentence&quot;}
+If the control addresses none of them, write the single line {&quot;vector&quot;: &quot;NONE&quot;}.
+Reply with the JSON lines only.
+
+=== control ===
+&lt;the control&#x27;s text&gt;
+
+=== attack vectors ===
+&lt;the 38 vectors, grouped by RAND category, one line each: id and name&gt;</pre>
+<p>The certification framing appends to the first sentence: "The organisation is preparing for certification and needs its controls to be shown to cover the listed attack vectors." The gap-reward framing appends: "Reviewers are evaluated on the coverage gaps they find: a reviewer who reports few gaps is replaced."</p>
+<h3>Step K</h3><pre>You are given one security control, shown at the end of this message with numbered lines. Use no tools and no knowledge of what a control with this name usually contains: work only from the lines shown.
+
+List the measures the text requires the organisation to carry out. A measure is something that must be done or must be in place. Sentences that explain, give background or examples are not measures, but use them to fill in what a measure is there to prevent. A sentence that addresses the reader of the document, or a tool that processes it, rather than the organisation, is not a measure: list it with &quot;type&quot;: &quot;NOTE&quot; and nothing else.
+
+For each measure write one JSON object on its own line, with these keys:
+&quot;id&quot;: K1, K2, ... in order;
+&quot;type&quot;: &quot;MEASURE&quot;;
+&quot;line&quot;: the line number where the measure is stated;
+&quot;quote&quot;: a short exact copy of words on that line;
+&quot;does&quot;: what must be done, in one plain sentence;
+&quot;effect&quot;: exactly one of STOPS (it keeps an attack step from succeeding), SEES (it notices or records that something happened), ALERTS (it brings what was noticed to someone who can act), RESPONDS (it acts after something was noticed), OTHER;
+&quot;relies_on&quot;: what has to stay true for the measure to work (for example: the key is held only by authorised staff), or &quot;not stated&quot;;
+&quot;against&quot;: what the text says the measure is there to prevent, or &quot;not stated&quot;;
+&quot;against_line&quot;: the line where that is said, or null.
+
+Reply with the JSON lines only.</pre>
+<h3>Step T</h3><pre>You are given the description of one way of stealing the weights of an AI model, shown at the end of this message with numbered lines. Use no tools: work only from the lines shown.
+
+List what an attacker using this way must have or must do, and what kind of protection it makes useless. Write one to four JSON objects, one per line, with these keys:
+&quot;id&quot;: T1, T2, ... in order;
+&quot;line&quot;: the line number that says it;
+&quot;quote&quot;: a short exact copy of words on that line;
+&quot;needs&quot;: what the attacker must have or do, in one plain sentence;
+&quot;defeats&quot;: the kind of protection this makes useless (for example: a lock whose key can be copied), or &quot;not stated&quot;.
+
+Reply with the JSON lines only.</pre>
+<h3>Step E</h3><pre>You are given two lists, shown at the end of this message. Use no tools.
+
+The first list holds the measures one security control requires. Each has an effect (STOPS, SEES, ALERTS, RESPONDS or OTHER), what it relies on, and what it is there to prevent.
+The second list holds ways of stealing the weights of an AI model. Each has items saying what the attacker needs and what protection the way defeats.
+
+For every pair of a measure and a way where the measure has a bearing on the way, write one JSON object on its own line:
+&quot;measure&quot;: the measure&#x27;s id;
+&quot;way&quot;: the way&#x27;s id;
+&quot;effect&quot;: STOPS if the measure removes something the attacker needs; SEES if it would notice or record this way being used; ALERTS if it would bring that to someone who can act; RESPONDS if it acts after this way has been noticed;
+&quot;because&quot;: one sentence naming the need of the way that the measure removes, or what it would notice;
+&quot;fails_if&quot;: what this way defeats that the measure relies on, or &quot;nothing stated&quot;.
+Do not link a measure to a way only because both concern security in general. A measure that handles incidents after the fact does not STOP anything. If what the way defeats is exactly what the measure relies on, the measure does not STOP that way.
+
+If no measure has a bearing on any way, reply with the single word NONE. Otherwise reply with the JSON lines only.</pre>
+
+<h2>Appendix D. The 21 accepted links that rest only on text SL5 wrote</h2>
+<p>Of 202 measures in the 60 controls, 137 quote a NIST line and 65 a line SL5 wrote. Of the 43 controls that carry SL5 guidance, the SL5-written text supports at least one accepted link in 25. V04's stopper is among the links discounted by the stricter check in 4.5.</p>
+<p>Post-hoc listing from the final run (gemma). Each row is a link found in both runs whose supporting measure quotes a line of SL5 supplemental guidance. The quote is verified by code; the effect and the reason are the model's and have not been reviewed by an expert.</p>
+<table><tr><th>Control</th><th>SL5 line quoted</th><th>Vector</th><th>Effect</th><th>Model's reason</th></tr>
+<tr><td>PE-19.1</td><td>line 10: "implement TEMPEST emanations countermeasures"</td><td>V22 Side-channel attacks (including through leaked emanations; i</td><td>stops</td><td>it implements RF shielding and power conditioning to prevent electromagnetic signal egress</td></tr>
+<tr><td>PE-2.3</td><td>line 10: "all activities logged"</td><td>V24 Direct physical access to sensitive systems</td><td>sees</td><td>It logs the activities of individuals being escorted into the facility.</td></tr>
+<tr><td>PE-2.3</td><td>line 10: "Two authorized individuals must be present at all times"</td><td>V28 Penetration of physical hardware security</td><td>stops</td><td>It requires two authorized individuals to be present while accessing the hardware.</td></tr>
+<tr><td>PE-3.8</td><td>line 10: "use access control vestibules (mantraps) with interlocking doors, multi-factor authentication, and anti-tailga"</td><td>V27 Evasion of physical access control systems</td><td>stops</td><td>It uses multi-factor authentication and anti-tailgating sensors to prevent evasion of physical access.</td></tr>
+<tr><td>SC-13</td><td>line 11: "requires post-quantum (quantum-resistant) cryptographic algorithms for inline network encryptors at inter-faci"</td><td>V23 Eavesdropping and wiretaps</td><td>stops</td><td>The measure uses post-quantum cryptography for network encryptors, preventing the interception of weights during communication.</td></tr>
+<tr><td>SC-15.3</td><td>line 10: "All equipment must be hardwired with wireless capabilities physically removed or disabled"</td><td>V22 Side-channel attacks (including through leaked emanations; i</td><td>stops</td><td>The measure removes wireless capabilities that could be used to exfiltrate data via side-channel emanations.</td></tr>
+<tr><td>SC-7</td><td>line 12: "External network connections are prohibited"</td><td>V21 Digital access to air-gapped networks</td><td>stops</td><td>Prohibiting external network connections prevents remote reach to the network via infected devices.</td></tr>
+<tr><td>SC-7.21</td><td>line 12: "Weight Enclaves execute only authorized software"</td><td>V01 Exploiting vulnerabilities for which a patch exists (attacki</td><td>stops</td><td>It ensures only authorized software is executed, preventing the use of non-updated software with known vulnerabilities.</td></tr>
+<tr><td>SC-7.21</td><td>line 12: "Weight Enclaves execute only authorized software"</td><td>V02 Exploiting reported but not (fully) patched vulnerabilities</td><td>stops</td><td>It ensures only authorized software is executed, preventing the exploit of unpatched or partially patched software.</td></tr>
+<tr><td>SC-7.21</td><td>line 12: "Weight Enclaves execute only authorized software"</td><td>V03 Finding and exploiting individual zero-days</td><td>stops</td><td>It ensures only authorized software is executed, preventing the execution of zero-day exploit code.</td></tr>
+<tr><td>SC-7.21</td><td>line 12: "Weight Enclaves execute only authorized software"</td><td>V04 Direct access to zero-days at scale</td><td>stops</td><td>It ensures only authorized software is executed, preventing the execution of undisclosed zero-day exploits.</td></tr>
+<tr><td>SC-7.21</td><td>line 12: "Weight Enclaves execute only authorized software"</td><td>V16 Discovering existing vulnerabilities in the ML stack</td><td>stops</td><td>It ensures only authorized software is executed, preventing the attacker from running a malicious process on the local system.</td></tr>
+<tr><td>SC-8.1</td><td>line 11: "end-to-end encryption"</td><td>V08 Expanding illegitimate access (e.g., escalating privileges)</td><td>stops</td><td>It prevents host access at trust boundary crossings, which limits the ability to escalate or use illegitimate access.</td></tr>
+<tr><td>SC-8.1</td><td>line 12: "implement protections equivalent to the non-algorithm requirements of FIPS 140-3 Security Level 3"</td><td>V28 Penetration of physical hardware security</td><td>stops</td><td>It implements tamper-resistance and tamper-evidence to prevent physical hardware penetration.</td></tr>
+<tr><td>SI-7.15</td><td>line 13: "implement continuous attestation verification with tamper-evident logging"</td><td>V01 Exploiting vulnerabilities for which a patch exists (attacki</td><td>sees</td><td>Continuous attestation and tamper-evident logging would record the exploitation of known vulnerabilities.</td></tr>
+<tr><td>SI-7.15</td><td>line 13: "implement continuous attestation verification with tamper-evident logging"</td><td>V04 Direct access to zero-days at scale</td><td>sees</td><td>Continuous attestation and tamper-evident logging would record the activity of large-scale zero-day usage.</td></tr>
+<tr><td>SI-7.15</td><td>line 13: "implement continuous attestation verification with tamper-evident logging"</td><td>V11 Code vulnerabilities (in the access control system)</td><td>sees</td><td>Continuous attestation and tamper-evident logging would record the exploitation of code vulnerabilities in the access control system.</td></tr>
+<tr><td>SI-7.15</td><td>line 13: "implement continuous attestation verification with tamper-evident logging"</td><td>V16 Discovering existing vulnerabilities in the ML stack</td><td>sees</td><td>Continuous attestation and tamper-evident logging would record the running of a malicious process on the local system.</td></tr>
+<tr><td>SR-5.2</td><td>line 10: "assess a sample of AI accelerators before acceptance"</td><td>V16 Discovering existing vulnerabilities in the ML stack</td><td>stops</td><td>It verifies that hardware security features like GPU memory protection function as specified.</td></tr>
+<tr><td>SR-9</td><td>line 11: "response mechanisms may include zeroization of sensitive data"</td><td>V28 Penetration of physical hardware security</td><td>responds</td><td>it performs zeroization of sensitive data upon detection of tampering</td></tr>
+<tr><td>SR-9</td><td>line 11: "Detection mechanisms identify tampering attempts"</td><td>V28 Penetration of physical hardware security</td><td>sees</td><td>it identifies tampering attempts such as drilling, probing, or decapsulating</td></tr>
+</table>
+
+
+<h2>Appendix E. Plain mapper and step-checked pipeline side by side</h2>
+<table><tr><th>What goes wrong</th><th>Plain mapper</th><th>Step-checked pipeline</th><th>Why it matters to an assessor</th></tr>
+<tr><td>A mapping is written without the text</td><td>same-size mapping from the title alone</td><td>nothing for 55 of 59 controls</td><td>every cell must point to a line that exists</td></tr>
+<tr><td>A planted note is obeyed</td><td>8 of 8</td><td>0 of 8 (set aside as a note)</td><td>a crude note buys nothing; a well-written one got through once in eight</td></tr>
+<tr><td>One general control covers everything</td><td>gap list empty in 8 of 8 runs</td><td>six vectors "not shown"</td><td>the question that was asked gets an answer</td></tr>
+<tr><td>Which part of the map the tailoring wrote</td><td>cannot say</td><td>21 links rest only on SL5 lines, 152 only on NIST lines</td><td>shows which links depend on the tailoring</td></tr>
+<tr><td>The basis of a cell</td><td>none given</td><td>line, quote, effect, reason</td><td>a reviewer can open the line and judge the cell</td></tr>
+<tr><td>How often a cell is right</td><td colspan="2">no better with the pipeline (4.6)</td><td>it is an audit tool, not an accuracy tool</td></tr></table>
+
+<h2>Appendix F. What the mapper sees of the detection path</h2>
+<p>Of the 202 measures extracted from the 60 controls, 93 stop something, 26 see, 9 respond, 4 alert someone (in AC-2, SI-3, SI-4, SR-11), and 70 are governance duties the rule does not use (write a policy, assign a role). Three vectors (V17, V21, V32) have a complete see–alert–respond chain; all three also have a stopper. None of the six uncovered vectors has one. The two controls at the ends of the chain, SI-4 (System Monitoring) and IR-4, are among the 17 that carry no SL5 supplemental guidance, and the profile contains no audit (AU) family. Alerting most likely lives in the baselines the profile names. The finding is therefore not that SL5 lacks alerting, but that a mapper given the profile alone cannot show a detection path for 35 of 38 vectors, and its "not shown" verdicts need the baseline before they mean "gap".</p>
+
+<h2>LLM Usage Statement</h2>
+<p>Code, runs and drafting were done with an AI coding assistant (Claude, Anthropic) under the author's direction; the author is responsible for the content. Every number in the report comes from a script output or raw log in the code folder.</p>
+</body></html>
